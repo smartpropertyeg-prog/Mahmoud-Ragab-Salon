@@ -1278,7 +1278,7 @@ A.app=()=>{const s=$('#scr');const c=CLIENTS[0]||{n:'العميل',stamps:0,cut:
   A.app()}};
 
 /* ---------- support chat ---------- */
-const MSG_ENDPOINT='https://formsubmit.co/ajax/smartpropertyeg@gmail.com';
+const MSG_ENDPOINT='https://api.web3forms.com/submit',W3F_KEY='62e7ea96-9176-4705-a044-cf59c10cef73';
 const MSGS=ld('mrs_msgs',[]);
 function chatVis(){const ok=role==='owner'||role==='admin';$('#chatfab').style.display=ok?'':'none';if(!ok)$('#chatbox').hidden=true}
 function drawChat(){const b=$('#chatbox');const who=role==='owner'?'محمود رجب':'الأدمن';
@@ -1291,7 +1291,7 @@ function drawChat(){const b=$('#chatbox');const who=role==='owner'?'محمود �
   const m={t,who,d:ymd(now)+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),st:'pending'};MSGS.push(m);sv('mrs_msgs',MSGS);drawChat();sendMsg(m)};
  const r=$('#cretry');if(r)r.onclick=()=>MSGS.filter(m=>m.st==='fail').forEach(sendMsg)}
 async function sendMsg(m){m.st='pending';drawChat();
- try{const res=await fetch(MSG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'طلب من سيستم صالون محمود رجب',_template:'box',_captcha:'false','من':m.who,'الوقت':m.d,'الطلب':m.t})});
+ try{const res=await fetch(MSG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'طلب من سيستم صالون محمود رجب',from_name:'سيستم صالون محمود رجب','من':m.who,'الوقت':m.d,'الطلب':m.t})});
   const j=await res.json().catch(()=>({}));m.st=res.ok&&String(j.success)!=='false'?'sent':'fail'}catch(e){m.st='fail'}
  sv('mrs_msgs',MSGS);if(!$('#chatbox').hidden)drawChat();toast(m.st==='sent'?'الطلب اتبعت':'الطلب ما اتبعتش، جرب تاني')}
 $('#chatfab').onclick=()=>{const b=$('#chatbox');b.hidden=!b.hidden;if(!b.hidden){drawChat();$('#ctext').focus()}};
