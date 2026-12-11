@@ -977,8 +977,24 @@ R.clients=()=>hdr('العملاء والولاء','ملف لكل عميل: ال�
    <div><label for="ax">ملاحظات (اختياري)</label><input type="text" id="ax" placeholder="حساسية، قصة مفضلة..." autocomplete="off"></div>
    <button class="btn pri" type="submit">حفظ العميل</button>
   </form><div id="addmsg"></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="sec-h"><h2>استيراد عملاء من شيت</h2><span class="small muted">Excel أو CSV، أو انسخ العمودين من الإكسل والصقهم هنا</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><label class="btn pri" style="cursor:pointer">اختار ملف الشيت<input type="file" id="impf" accept=".xlsx,.xls,.csv,.txt" hidden></label><button class="btn" id="imptpl" type="button">نزّل نموذج الشيت</button></div>
+  <textarea id="impt" rows="3" placeholder="أو الصق هنا: الاسم والرقم في كل سطر" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line,#D6CBBB);border-radius:10px;background:var(--surface2,#F3EEE7);color:inherit;resize:vertical"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="impp" type="button">راجع البيانات</button></div>
+  <div id="impv"></div></div>
  <div class="grid cl"><div class="card"><input type="text" id="cs" placeholder="بحث بالاسم أو الرقم"><div class="clist" id="clist" style="margin-top:8px"></div></div><div class="card" id="cd"></div></div>`;
 function normPhone(v){let d=(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(4);else if(d.startsWith('20'))d=d.slice(2);if(d.length===10&&d[0]==='1')d='0'+d;return d}
+
+function impParse(rows){const valid=v=>/^01[0125]\d{8}$/.test(normPhone(String(v)));const w=Math.max(0,...rows.map(r=>r.length));let pc=-1,best=0;
+ for(let j=0;j<w;j++){const k=rows.filter(r=>valid(r[j]||'')).length;if(k>best){best=k;pc=j}}
+ let nc=-1,bn=0;for(let j=0;j<w;j++){if(j===pc)continue;const k=rows.filter(r=>{const x=String(r[j]||'').trim();return x&&!/^[\d\s+()\-.]+$/.test(x)}).length;if(k>bn){bn=k;nc=j}}
+ const seen=new Set(CLIENTS.map(c=>c.ph)),inFile=new Set(),out={add:[],dup:0,bad:0};
+ rows.forEach(r=>{const raw=pc>=0?String(r[pc]||'').trim():'';if(!raw&&!(r.join('').trim()))return;const ph=normPhone(raw);
+  if(!/^01[0125]\d{8}$/.test(ph)){if(r.join('').trim()&&!/اسم|name|رقم|موبايل|phone|mobile/i.test(r.join(' ')))out.bad++;return}
+  if(seen.has(ph)||inFile.has(ph)){out.dup++;return}inFile.add(ph);
+  const n=(nc>=0?String(r[nc]||'').trim():'')||('عميل '+ph.slice(-4));out.add.push({n,ph})});return out}
+function impRowsFromText(t){return t.replace(/^\uFEFF/,'').split(/\r?\n/).map(l=>l.split(/\t|;|,/))}
+function impLoadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 A.clients=()=>{const draw=()=>{const q=($('#cs').value||'').trim();const L=CLIENTS.map((c,i)=>({c,i})).filter(({c})=>!q||c.n.includes(q)||c.ph.includes(q));
   $('#clist').innerHTML=L.map(({c,i})=>`<button data-c="${i}" class="${i===selC?'on':''}"><span><b>${c.n}</b><br><span class="small muted num" dir="ltr">${c.ph}</span></span>${c.v>1&&c.last>c.avg+7?'<span class="pill warn">اتأخر</span>':`<span class="pill n">${c.tier}</span>`}</button>`).join('');
   if(!CLIENTS.length){$('#cd').innerHTML='<div class="empty">مفيش عملاء لسه. ضيف أول عميل من الفورم اللي فوق، أو من الكاشير وإنت بتعمل الفاتورة.</div>';return}if(selC>=CLIENTS.length)selC=0;const c=CLIENTS[selC];const late=c.v>1&&c.last>c.avg+7;
@@ -997,6 +1013,17 @@ A.clients=()=>{const draw=()=>{const q=($('#cs').value||'').trim();const L=CLIEN
    if(ex>=0){selC=ex;$('#cs').value='';draw();m.innerHTML=`<div class="found no">الرقم ده مسجل قبل كده باسم <b>${CLIENTS[ex].n}</b>. فتحتلك ملفه بدل ما يتكرر.</div>`;return}
    CLIENTS.unshift({n,ph,v:0,last:0,avg:21,fav:$('#ab').value,cut:'لسه ما اتسجلتش',note:$('#ax').value.trim(),stamps:0,spent:0,tier:'جديد'});saveClients();
    selC=0;$('#cs').value='';draw();e.target.reset();m.innerHTML=`<div class="found yes">اتسجل <b>${n}</b> برقم <span dir="ltr">${ph}</span></div>`;toast('العميل اتضاف')};
+
+  let IMP=null;const showImp=rows=>{IMP=impParse(rows);const v=$('#impv');
+   if(!IMP.add.length&&!IMP.dup&&!IMP.bad){v.innerHTML='<div class="found no">مالقيتش أرقام في الشيت. اتأكد إن فيه عمود للموبايل.</div>';return}
+   v.innerHTML=`<div class="found ${IMP.add.length?'yes':'no'}" style="margin-top:10px"><b>${IMP.add.length}</b> عميل جديد هيتضاف · <b>${IMP.dup}</b> متسجلين قبل كده أو متكررين (هيتسابوا) · <b>${IMP.bad}</b> رقم مش صحيح (هيتسابوا)</div>`+
+   (IMP.add.length?`<div class="small muted" style="margin:8px 0">${IMP.add.slice(0,8).map(c=>`${c.n} · <span dir="ltr">${c.ph}</span>`).join('<br>')}${IMP.add.length>8?'<br>...':''}</div><button class="btn pri" id="impok" type="button">ضيف ${IMP.add.length} عميل</button>`:'');
+   const ok=$('#impok');if(ok)ok.onclick=()=>{IMP.add.slice().reverse().forEach(({n,ph})=>CLIENTS.unshift({n,ph,v:0,last:0,avg:21,fav:'-',cut:'لسه ما اتسجلتش',note:'',stamps:0,spent:0,tier:'جديد'}));saveClients();const k=IMP.add.length;IMP=null;selC=0;$('#impt').value='';$('#impf').value='';draw();v.innerHTML=`<div class="found yes" style="margin-top:10px">اتضاف ${k} عميل</div>`;toast('العملاء اتضافوا')}};
+  $('#impp').onclick=()=>{const t=$('#impt').value;if(!t.trim()){$('#impv').innerHTML='<div class="found no">الصق البيانات الأول أو اختار ملف.</div>';return}showImp(impRowsFromText(t))};
+  $('#impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v=$('#impv');
+   try{if(/\.xlsx?$/i.test(f.name)){v.innerHTML='<div class="small muted" style="margin-top:8px">بيقرا الملف...</div>';await impLoadXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];showImp(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}))}
+    else showImp(impRowsFromText(await f.text()))}catch(err){v.innerHTML='<div class="found no">مقدرتش أقرا ملف الإكسل (محتاج نت). احفظه CSV أو انسخ العمودين والصقهم.</div>'}};
+  $('#imptpl').onclick=()=>{const b=new Blob(['\uFEFFالاسم,الموبايل\nمحمد حسن,01012345678\n'],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='clients-template.csv';document.body.appendChild(a);a.click()};
   draw()};
 /* ---------- services & prices ---------- */
 R.services=()=>hdr('الخدمات والأسعار','كل خدمات المحل في مكان واحد. أي سعر يتعدل هنا يظهر في الكاشير على طول')+`
