@@ -224,6 +224,7 @@ th.wbar{width:26%}
 .addf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
 .addf label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px;font-weight:600}
 .addf .btn{height:40px}
+.addf input[type=date]{height:40px;padding:8px 10px;font:inherit;color:inherit}
 .muted{color:var(--muted)}
 .small{font-size:.82rem}
 @media (max-width:1100px){.rep{grid-template-columns:minmax(0,1fr)}.replist{display:none}.repsel{display:block;margin-bottom:12px}.kpi5{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.pair,.pos,.cl,.three,.plans{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.chairs{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.phonewrap{grid-template-columns:1fr;justify-items:center}}
@@ -243,6 +244,16 @@ th.wbar{width:26%}
   .kv{grid-template-columns:1fr 1fr}
   h1{font-size:1.35rem}
 }
+.chatfab_css{}
+#chatfab{position:fixed;inset-inline-end:auto;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;background:var(--accent);color:var(--accentfg);border:0;border-radius:99px;padding:11px 16px;font:inherit;font-weight:700;box-shadow:0 10px 28px -10px rgba(0,0,0,.5);cursor:pointer}
+#chatbox{position:fixed;left:18px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:46;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden}
+#chatbox[hidden]{display:none}
+#chatbox .ch{padding:14px 16px;background:var(--accent);color:var(--accentfg)}#chatbox .ch b{display:block;font-size:1rem}#chatbox .ch small{opacity:.8}
+#chatbox .cl{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+#chatbox .m{align-self:flex-start;max-width:88%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;white-space:pre-wrap;font-size:.92rem}
+#chatbox .m small{display:block;color:var(--muted);font-size:.72rem;margin-top:4px}
+#chatbox .cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}#chatbox textarea{flex:1;resize:none;height:64px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;background:var(--bg)}
+@media print{#chatfab,#chatbox{display:none!important}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -355,9 +366,9 @@ th.wbar{width:26%}
     <nav class="nav" id="nav"></nav>
     <div class="role">
       <label for="role">عرض السيستم كـ</label>
-      <select id="role"><option value="owner">المالك</option><option value="cashier">الكاشير</option><option value="barber">حلاق (كريم)</option></select>
+      <select id="role"><option value="owner">صاحب الفرع · محمود رجب</option><option value="admin">الأدمن</option><optgroup label="الموظفين"><option value="cashier">موظف استقبال وكاشير</option><option value="barber">حلاق</option></optgroup></select>
     </div>
-    <div class="foot">الفرع الرئيسي · بيانات تجريبية</div>
+    <div class="foot">الفرع الرئيسي</div>
   </aside>
   <header class="mtop">
     <div class="row"><svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://c2pa.org/manifest" width="404" height="100" viewBox="896 218 404 100" xmlns:c2pa="http://c2pa.org/manifest">
@@ -461,12 +472,13 @@ th.wbar{width:26%}
 
 
 
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiZDdjYTE2ZS0wYmFiLTRkYmYtODQ2NS05YTI5YmNmZmQzMDkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBwUYJlzIXXlDyiIRX01VXkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MDliNjE0NS04NjA4LTRjOGItODZiOC00NGE4MTExOWE3MWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoNUyyvZX7hYA83ULmcC+63QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOhGoQiCbjhSPOVsIDZzFs9Ha1MCgOEjV2MXBYxJUqzakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC2k6Q5aZ1aoaGuykygyceIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJF/efBxdAUva4GHRmjrOr65p3jUVJd/G/mQaSeW3zXqZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GU+RZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJkN2NhMTZlLTBiYWItNGRiZi04NDY1LTlhMjliY2ZmZDMwOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY2OTcxM2JjLTE0MjktNDI3Mi1iYzk2LWI0YmZhNzM5N2IwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA6EahCIJuOFI85WwgNnMWz0drUwKA4SNXYxcFjElSrNqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglNQiEGSU9353lkEjhOXDLGn6zQg71h3pDMkiiVF1lMWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyIJHVWk4eR3BUGqkjgpA1QVSaj2gIsXiUHsHw3Mctpl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGMQMqNXXbJUb/rp9tYE40JjjimXU7UnPftCN6khUXsghtVSmX2Ud6KeiA5P3cuoOCyHJK3plz8bD/LZ/0Pt/WY=</c2pa:manifest></metadata></svg><select id="role2" aria-label="عرض السيستم كـ"><option value="owner">المالك</option><option value="cashier">الكاشير</option><option value="barber">حلاق</option></select></div>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiZDdjYTE2ZS0wYmFiLTRkYmYtODQ2NS05YTI5YmNmZmQzMDkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBwUYJlzIXXlDyiIRX01VXkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MDliNjE0NS04NjA4LTRjOGItODZiOC00NGE4MTExOWE3MWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoNUyyvZX7hYA83ULmcC+63QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOhGoQiCbjhSPOVsIDZzFs9Ha1MCgOEjV2MXBYxJUqzakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC2k6Q5aZ1aoaGuykygyceIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJF/efBxdAUva4GHRmjrOr65p3jUVJd/G/mQaSeW3zXqZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GU+RZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJkN2NhMTZlLTBiYWItNGRiZi04NDY1LTlhMjliY2ZmZDMwOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY2OTcxM2JjLTE0MjktNDI3Mi1iYzk2LWI0YmZhNzM5N2IwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA6EahCIJuOFI85WwgNnMWz0drUwKA4SNXYxcFjElSrNqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglNQiEGSU9353lkEjhOXDLGn6zQg71h3pDMkiiVF1lMWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyIJHVWk4eR3BUGqkjgpA1QVSaj2gIsXiUHsHw3Mctpl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGMQMqNXXbJUb/rp9tYE40JjjimXU7UnPftCN6khUXsghtVSmX2Ud6KeiA5P3cuoOCyHJK3plz8bD/LZ/0Pt/WY=</c2pa:manifest></metadata></svg><select id="role2" aria-label="عرض السيستم كـ"><option value="owner">صاحب الفرع</option><option value="admin">الأدمن</option><option value="cashier">موظف استقبال</option><option value="barber">حلاق</option></select></div>
     <nav class="mnav" id="mnav"></nav>
   </header>
   <main id="main"></main>
 </div>
 <div id="layer"></div>
+<button id="chatfab" aria-label="اطلب طلب">💬 اطلب تعديل</button><div id="chatbox" hidden></div>
 
 <script>
 const AR_ESP=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://c2pa.org/manifest" width="404" height="100" viewBox="896 218 404 100" xmlns:c2pa="http://c2pa.org/manifest">
@@ -687,65 +699,79 @@ const VIEWS=[
  {id:'reports',t:'التقارير',roles:['owner']},
  {id:'members',t:'العضويات والباقات',roles:['owner','cashier']},
  {id:'app',t:'أبلكيشن العميل',roles:['owner','cashier','barber']},
+ {id:'services',t:'الخدمات والأسعار',roles:['owner']},
+ {id:'users',t:'المستخدمين والصلاحيات',roles:['owner']},
 ];
 let role='owner';
+const canSee=v=>v.roles.includes(role==='admin'?'owner':role);
 
-const SERVICES=[
- {c:'شعر',n:'قص شعر',p:350,d:40},{c:'شعر',n:'قص + دقن',p:500,d:55},{c:'شعر',n:'قص أطفال',p:200,d:30},{c:'شعر',n:'سشوار وتصفيف',p:150,d:15},{c:'شعر',n:'صبغة شعر',p:600,d:45},
- {c:'دقن',n:'دقن',p:200,d:20},{c:'دقن',n:'دقن زيرو',p:150,d:15},{c:'دقن',n:'تحديد دقن',p:120,d:15},{c:'دقن',n:'صبغة دقن',p:250,d:20},
- {c:'علاج',n:'حمام زيت',p:300,d:30},{c:'علاج',n:'حمام كريم',p:250,d:30},{c:'علاج',n:'بروتين',p:1800,d:90},{c:'علاج',n:'كيراتين',p:2200,d:120},
- {c:'بشرة',n:'تنظيف بشرة',p:450,d:40},{c:'بشرة',n:'ماسك',p:200,d:15},{c:'بشرة',n:'واكس كامل',p:300,d:20},{c:'بشرة',n:'فتلة',p:100,d:10},
- {c:'باقات',n:'تجربة محمود رجب',p:650,d:60},{c:'باقات',n:'باقة العريس',p:3500,d:180},{c:'باقات',n:'باقة VIP',p:1200,d:90},
- {c:'منتجات',n:'واكس شعر',p:320,prod:'wax'},{c:'منتجات',n:'زيت دقن',p:350,prod:'oil'},{c:'منتجات',n:'شامبو',p:280,prod:'shampoo'},{c:'منتجات',n:'جل',p:180,prod:'gel'},
+const SERVICES_DEFAULT=[
+ {c:'الشعر',n:'قص شعر',p:0},{c:'الشعر',n:'قص + دقن',p:0},{c:'الشعر',n:'قص طفل',p:0},{c:'الشعر',n:'غسيل وتسريح',p:0},{c:'الشعر',n:'تسشوار شعر',p:0},
+ {c:'دقن',n:'دقن',p:0},{c:'دقن',n:'دقن زيرو',p:0},{c:'دقن',n:'تحديد دقن',p:0},{c:'دقن',n:'تسشوار دقن',p:0},
+ {c:'صبغة',n:'خدمة صبغة',p:0},{c:'صبغة',n:'صبغة شعر',p:0},{c:'صبغة',n:'صبغة دقن',p:0},{c:'صبغة',n:'صبغة اسبيشيال',p:0},
+ {c:'بروتين',n:'خدمة بروتين',p:0},{c:'بروتين',n:'بروتين شعر K',p:0},{c:'بروتين',n:'بروتين دقن GK',p:0},{c:'بروتين',n:'بروتين CHI',p:0},{c:'بروتين',n:'كرياتين CHI',p:0},{c:'بروتين',n:'كرياتين شعر',p:0},{c:'بروتين',n:'كرياتين دقن',p:0},
+ {c:'حمام زيت وتمليس',n:'حمام زيت',p:0},{c:'حمام زيت وتمليس',n:'حمام زيت GK',p:0},{c:'حمام زيت وتمليس',n:'حمام زيت لوريال',p:0},{c:'حمام زيت وتمليس',n:'حمام كريم',p:0},{c:'حمام زيت وتمليس',n:'تمليس لايت',p:0},{c:'حمام زيت وتمليس',n:'تمليس كامل',p:0},{c:'حمام زيت وتمليس',n:'تمليس دقن',p:0},
+ {c:'واكس وخيط',n:'واكس',p:0},{c:'واكس وخيط',n:'واكس انف',p:0},{c:'واكس وخيط',n:'واكس اذن',p:0},{c:'واكس وخيط',n:'واكس كامل',p:0},{c:'واكس وخيط',n:'خيط',p:0},
+ {c:'بشرة',n:'تنظيف بشرة',p:0},{c:'بشرة',n:'ماسك',p:0},{c:'بشرة',n:'ديرمابن',p:0},{c:'بشرة',n:'توتيب',p:0},
+ {c:'باديكير',n:'باديكير يد',p:0},{c:'باديكير',n:'باديكير قدم',p:0},{c:'باديكير',n:'باقة باديكير',p:0},
+ {c:'هيدرافيشل',n:'هيدرافيشل بريميوم',p:0},
+ {c:'باكدج العريس',n:'باكدج العريس',p:0},
+ {c:'باكدجات',n:'تجربة محمود رجب',p:0},
+ {c:'VIP',n:'باقة VIP',p:0},
 ];
-const BARBERS=[
- {n:'كريم',tier:'ماستر',rate:4.9,rb:71,pct:40,target:260,mc:231,ms:92400,st:'busy',cl:'أحمد سامي',sv:'قص + دقن',min:22,in:'12:02'},
- {n:'عمر',tier:'ماستر',rate:4.8,rb:68,pct:38,target:240,mc:248,ms:88100,st:'busy',cl:'مصطفى علي',sv:'بروتين',min:51,in:'12:10'},
- {n:'يوسف',tier:'سينيور',rate:4.7,rb:58,pct:35,target:230,mc:196,ms:67300,st:'free',in:'11:58'},
- {n:'حسن',tier:'سينيور',rate:4.8,rb:61,pct:35,target:230,mc:204,ms:71900,st:'busy',cl:'زياد مجدي',sv:'قص شعر',min:9,in:'12:20'},
- {n:'مازن',tier:'سينيور',rate:4.6,rb:55,pct:33,target:220,mc:177,ms:58600,st:'busy',cl:'خالد فتحي',sv:'تنظيف بشرة',min:30,in:'12:31'},
- {n:'طارق',tier:'سينيور',rate:4.5,rb:52,pct:33,target:220,mc:189,ms:61200,st:'free',in:'12:05'},
- {n:'سيف',tier:'حلاق',rate:4.4,rb:47,pct:30,target:200,mc:158,ms:47800,st:'busy',cl:'عمرو حسين',sv:'دقن',min:4,in:'13:40'},
- {n:'أدهم',tier:'حلاق',rate:4.6,rb:49,pct:30,target:200,mc:171,ms:52500,st:'free',in:'12:15'},
- {n:'شادي',tier:'حلاق',rate:4.3,rb:44,pct:30,target:200,mc:142,ms:43900,st:'busy',cl:'محمد عادل',sv:'قص أطفال',min:17,in:'14:00'},
- {n:'زياد',tier:'حلاق',rate:4.5,rb:40,pct:28,target:180,mc:96,ms:28700,st:'off',in:'إجازة'},
-];
-const TODAY={rev:21850,cl:58,pay:{'كاش':9450,'فيزا':6200,'فودافون كاش':3400,'إنستاباي':2800}};
-const PRODUCT_SALES=46300;
-const EXP=[['إيجار',85000],['رواتب ثابتة (استقبال، عمال، أمن)',36000],['خامات تشغيل',18500],['تسويق وإعلانات',15000],['كهرباء ومياه وإنترنت',12000],['صيانة ومتنوع',6000],['تكلفة المنتجات المباعة',24100]];
-const CLIENTS=[
- {n:'أحمد سامي',ph:'01012345678',v:14,last:5,avg:21,fav:'كريم',cut:'Low fade، تقيل من فوق، ماكينة 1.5 على الجناب',note:'حساسية من الواكس العادي، يستخدم واكس بدون كحول',stamps:4,spent:7350,tier:'ذهبي'},
- {n:'مصطفى علي',mem:'VIP',ph:'01198765432',v:22,last:0,avg:18,fav:'عمر',cut:'Taper كلاسيك، دقن مدورة',note:'',stamps:2,spent:14200,tier:'ذهبي'},
- {n:'كريم الشاذلي',ph:'01223456789',v:6,last:41,avg:23,fav:'يوسف',cut:'Crop مع texture',note:'بيحب يحجز آخر الليل',stamps:6,spent:2650,tier:'فضي'},
- {n:'يحيى رمضان',ph:'01534567890',v:9,last:12,avg:16,fav:'حسن',cut:'Buzz cut رقم 2',note:'',stamps:9,spent:3900,tier:'فضي'},
- {n:'شريف منصور',mem:'بلاك',ph:'01067891234',v:31,last:33,avg:14,fav:'كريم',cut:'Skin fade، دقن زيرو',note:'عريس في فبراير، مهتم بباقة العريس',stamps:1,spent:19800,tier:'بلاتيني'},
- {n:'نادر عزت',ph:'01145678901',v:3,last:8,avg:25,fav:'مازن',cut:'تنظيف بشرة كل شهر',note:'بشرة حساسة: بدون ماسك الفحم',stamps:3,spent:1500,tier:'جديد'},
-];
-const STOCK=[
- {n:'واكس شعر مات',k:'بيع',q:14,min:10,u:'علبة',id:'wax'},{n:'زيت دقن',k:'بيع',q:6,min:8,u:'زجاجة',id:'oil'},{n:'شامبو للدقن',k:'بيع',q:22,min:10,u:'زجاجة',id:'shampoo'},{n:'جل شعر',k:'بيع',q:3,min:12,u:'علبة',id:'gel'},
- {n:'شفرات حلاقة',k:'تشغيل',q:180,min:200,u:'شفرة'},{n:'فوط استخدام واحد',k:'تشغيل',q:640,min:300,u:'فوطة'},{n:'كريم حلاقة',k:'تشغيل',q:9,min:6,u:'أنبوبة'},{n:'بروتين (لتر)',k:'تشغيل',q:2,min:3,u:'لتر'},{n:'مطهر أدوات',k:'تشغيل',q:11,min:5,u:'زجاجة'},{n:'مناديل مبللة',k:'تشغيل',q:40,min:20,u:'باكو'},
-];
-const QUEUE=[{n:'سامح',sv:'قص شعر',src:'QR'},{n:'إسلام',sv:'دقن',src:'واتساب'},{n:'عبدالله',sv:'قص + دقن',src:'الاستقبال'}];
+const FLAT_CATS=['باكدجات','باكدج العريس','VIP'];
+SERVICES_DEFAULT.push({c:'منتجات',n:'واكس شعر',p:0,prod:'wax'},{c:'منتجات',n:'زيت دقن',p:0,prod:'oil'},{c:'منتجات',n:'شامبو',p:0,prod:'shampoo'},{c:'منتجات',n:'جل شعر',p:0,prod:'gel'});
+let SERVICES=SERVICES_DEFAULT.map(x=>({...x}));
+try{const sv=JSON.parse(localStorage.getItem('mrs_services_v3')||'null');if(Array.isArray(sv)&&sv.length){sv.forEach(x=>{if(x.n==='باقة العريس'){x.n='باكدج العريس';x.c='باكدج العريس'}else if(x.c==='باكيدج')x.c='باكدجات'});SERVICES_DEFAULT.forEach(d=>{if(!sv.some(x=>x.n===d.n))sv.push({...d})});SERVICES=sv}}catch(e){}
+function saveServices(){try{localStorage.setItem('mrs_services_v3',JSON.stringify(SERVICES))}catch(e){}}
+const FAV=['قص شعر','قص + دقن','دقن','دقن زيرو','حمام زيت','واكس','تسشوار شعر','تنظيف بشرة'];
+const BARBERS=[];
+try{JSON.parse(localStorage.getItem('mrs_staff_v2')||'[]').forEach(x=>BARBERS.push(x))}catch(e){}
+let STAFF_EXTRA=[];try{STAFF_EXTRA=JSON.parse(localStorage.getItem('mrs_staff2_v2')||'[]')}catch(e){}
+function saveStaff(){try{localStorage.setItem('mrs_staff_v2',JSON.stringify(BARBERS.map(b=>({...b,ms:0,mc:0,ps:0}))));localStorage.setItem('mrs_staff2_v2',JSON.stringify(STAFF_EXTRA))}catch(e){}}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const NOW=new Date(),TODAY_S=ymd(NOW),MONTH_S=TODAY_S.slice(0,7),MONTH_A=MONTH_S+'-01',MONTH_B=ymd(new Date(NOW.getFullYear(),NOW.getMonth()+1,0));
+const DAYS=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const TODAY={rev:0,cl:0,pay:{'كاش':0,'فيزا':0,'فودافون كاش':0,'إنستاباي':0}};
+let PRODUCT_SALES=0;
+let LEDGER=[];try{LEDGER=JSON.parse(localStorage.getItem('mrs_ledger')||'[]')}catch(e){}
+function saveLedger(){try{localStorage.setItem('mrs_ledger',JSON.stringify(LEDGER))}catch(e){}}
+function recompute(){BARBERS.forEach(b=>{b.ms=0;b.mc=0;b.ps=0});const seen={},seenT=new Set();TODAY.rev=0;TODAY.cl=0;Object.keys(TODAY.pay).forEach(k=>TODAY.pay[k]=0);PRODUCT_SALES=0;
+ LEDGER.forEach(l=>{if(l.date.slice(0,7)===MONTH_S){const b=BARBERS.find(x=>x.n===l.b);if(l.prod){PRODUCT_SALES+=l.net;if(b)b.ps+=l.net}else if(b){b.ms+=l.net;const k=l.inv+'|'+b.n;if(!seen[k]){seen[k]=1;b.mc++}}}
+  if(l.date===TODAY_S){TODAY.rev+=l.net;TODAY.pay[l.pay]=(TODAY.pay[l.pay]||0)+l.net;if(!seenT.has(l.inv)){seenT.add(l.inv);TODAY.cl++}}})}
+recompute();
+let EXP=[];try{EXP=JSON.parse(localStorage.getItem('mrs_exp')||'[]')}catch(e){}
+function saveExp(){try{localStorage.setItem('mrs_exp',JSON.stringify(EXP))}catch(e){}}
+const salaries=()=>BARBERS.reduce((s,b)=>s+(+b.sal||0),0)+STAFF_EXTRA.reduce((s,x)=>s+(+x.sal||0),0);
+const EXPM=()=>{const L=EXP.filter(e=>(e[2]||'').slice(0,7)===MONTH_S).map(e=>[e[0],e[1]]);const sl=salaries();if(sl)L.push(['مرتبات ثابتة (من بيانات الموظفين)',sl]);return L};
+const expTotal=()=>EXPM().reduce((s,e)=>s+e[1],0);
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CLIENTS=ld('mrs_clients',[]);const saveClients=()=>sv('mrs_clients',CLIENTS);
+CLIENTS.forEach(c=>{if(c.lastD)c.last=Math.max(0,Math.round((new Date(new Date().toDateString())-new Date(c.lastD+'T00:00'))/864e5))});
+const STOCK=ld('mrs_stock_v2',[{n:'واكس شعر',k:'بيع',q:0,min:0,u:'علبة',id:'wax'},{n:'زيت دقن',k:'بيع',q:0,min:0,u:'زجاجة',id:'oil'},{n:'شامبو',k:'بيع',q:0,min:0,u:'زجاجة',id:'shampoo'},{n:'جل شعر',k:'بيع',q:0,min:0,u:'علبة',id:'gel'},{n:'شفرات حلاقة',k:'تشغيل',q:0,min:0,u:'شفرة'},{n:'فوط استخدام واحد',k:'تشغيل',q:0,min:0,u:'فوطة'},{n:'كريم حلاقة',k:'تشغيل',q:0,min:0,u:'أنبوبة'},{n:'بروتين',k:'تشغيل',q:0,min:0,u:'لتر'},{n:'صبغة',k:'تشغيل',q:0,min:0,u:'أنبوبة'},{n:'مطهر أدوات',k:'تشغيل',q:0,min:0,u:'زجاجة'},{n:'مناديل مبللة',k:'تشغيل',q:0,min:0,u:'باكو'}]);const saveStock=()=>sv('mrs_stock_v2',STOCK);
+const QUEUE=[];
 const ordered=new Set();
 
-const TIER={'حلاق':1,'سينيور':1.15,'ماستر':1.3};
-function lp(l){const s=l.s;return (s.prod||s.c==='باقات')?s.p:Math.round(s.p*TIER[BARBERS[l.b].tier]/5)*5}
-function commission(b){const base=b.ms*b.pct/100;const hit=b.mc>=b.target;const bonus=hit?b.ms*0.05:0;return {base,bonus,total:base+bonus,hit}}
+const RULES=Object.assign({sen:0,mas:0,bonus:0,prod:0,loyal:0},ld('mrs_rules',{}));const saveRules=()=>sv('mrs_rules',RULES);
+const TIER={get 'حلاق'(){return 1},get 'سينيور'(){return 1+(+RULES.sen||0)/100},get 'ماستر'(){return 1+(+RULES.mas||0)/100}};
+function lp(l){const s=l.s;const b=BARBERS[l.b];return (s.prod||FLAT_CATS.includes(s.c)||!b)?s.p:Math.round(s.p*TIER[b.tier]/5)*5}
+function commission(b){const base=b.ms*b.pct/100+(b.ps||0)*(+RULES.prod||0)/100;const hit=b.target>0&&b.mc>=b.target&&RULES.bonus>0;const bonus=hit?b.ms*RULES.bonus/100:0;return {base,bonus,total:base+bonus,hit}}
 
 /* ---------- nav ---------- */
 function renderNav(){
   const cur=view();
-  const items=VIEWS.filter(v=>v.roles.includes(role));
+  const items=VIEWS.filter(canSee);
   $('#nav').innerHTML=items.map(v=>`<a href="#${v.id}" class="${v.id===cur?'on':''}">${v.t}</a>`).join('');
   $('#mnav').innerHTML=items.map(v=>`<a href="#${v.id}" class="${v.id===cur?'on':''}">${v.t}</a>`).join('');
 }
-function view(){const h=location.hash.slice(1);const ok=VIEWS.find(v=>v.id===h&&v.roles.includes(role));return ok?h:VIEWS.find(v=>v.roles.includes(role)).id}
-function go(){renderNav();const v=view();if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){}}const on=document.querySelector('#mnav a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});const m=$('#main');m.innerHTML=R[v]();(A[v]||(()=>{}))();m.scrollTop=0}
-function setRole(r){role=r;$('#role').value=r;$('#role2').value=r;go();toast(r==='owner'?'دخلت كمالك: كل الشاشات ظاهرة':r==='cashier'?'دخلت ككاشير: الأرباح والحسابات مخفية':'دخلت كحلاق: جدولك وعمولتك بس')}
+function view(){const h=location.hash.slice(1);const ok=VIEWS.find(v=>v.id===h&&canSee(v));return ok?h:VIEWS.find(canSee).id}
+function go(){renderNav();if($('#chatfab'))chatVis();const v=view();if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){}}const on=document.querySelector('#mnav a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});const m=$('#main');m.innerHTML=R[v]();(A[v]||(()=>{}))();m.scrollTop=0}
+function setRole(r){role=r;$('#role').value=r;$('#role2').value=r;go();toast(r==='owner'?'دخلت كصاحب الفرع: كل الصلاحيات':r==='admin'?'دخلت كأدمن: كل الصلاحيات':r==='cashier'?'دخلت كموظف استقبال: الأرباح والحسابات مخفية':'دخلت كحلاق: جدولك وعمولتك بس')}
 $('#role').onchange=e=>setRole(e.target.value);$('#role2').onchange=e=>setRole(e.target.value);
 addEventListener('hashchange',go);
 
-function hdr(t,sub){return `<div class="top"><div><h1>${t}</h1><div class="sub">${sub}</div></div><span class="demo">بيانات تجريبية للعرض</span></div>`}
+function hdr(t,sub){return `<div class="top"><div><h1>${t}</h1><div class="sub">${sub}</div></div></div>`}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 const R={},A={};
@@ -754,18 +780,18 @@ R.dashboard=()=>{
   const ms=BARBERS.reduce((s,b)=>s+b.ms,0), mc=BARBERS.reduce((s,b)=>s+b.mc,0);
   const busy=BARBERS.filter(b=>b.st==='busy').length, on=BARBERS.filter(b=>b.st!=='off').length;
   const comm=BARBERS.reduce((s,b)=>s+commission(b).total,0);
-  const net=ms+PRODUCT_SALES-comm-EXP.reduce((s,e)=>s+e[1],0);
+  const net=ms+PRODUCT_SALES-comm-expTotal();const mInv=new Set(LEDGER.filter(l=>l.date.slice(0,7)===MONTH_S).map(l=>l.inv)).size;const mRev=ms+PRODUCT_SALES;const topS=Object.entries(LEDGER.filter(l=>l.date.slice(0,7)===MONTH_S&&!l.prod).reduce((o,l)=>(o[l.sv]=(o[l.sv]||0)+1,o),{})).sort((a,b)=>b[1]-a[1])[0];
   const sorted=[...BARBERS].sort((a,b)=>b.ms-a.ms);
-  const payT=Object.values(TODAY.pay).reduce((a,b)=>a+b,0);
-  return hdr('صباح الخير','الفرع الرئيسي · الخميس · آخر تحديث من ثواني')+`
+  const payT=Object.values(TODAY.pay).reduce((a,b)=>a+b,0)||1;
+  return hdr('صباح الخير',`الفرع الرئيسي · ${DAYS[NOW.getDay()]} · كل الأرقام من الكاشير مباشرة`)+`
   <div class="grid kpis">
-    <div class="card kpi"><div class="l">إيراد النهارده</div><div class="v num" id="k-rev">${egp(TODAY.rev)}</div><div class="d up">▲ 12% عن نفس اليوم الأسبوع اللي فات</div></div>
-    <div class="card kpi"><div class="l">عملاء النهارده</div><div class="v num" id="k-cl">${TODAY.cl}</div><div class="d muted">متوسط الفاتورة <span class="num" id="k-avg">${egp(TODAY.rev/TODAY.cl)}</span></div></div>
-    <div class="card kpi"><div class="l">الكراسي دلوقتي</div><div class="v num">${busy} / ${on}</div><div class="d muted">${QUEUE.length} في الطابور · انتظار ~12 دقيقة</div></div>
-    <div class="card kpi"><div class="l">صافي ربح الشهر لحد دلوقتي</div><div class="v num">${egp(net)}</div><div class="d up">بعد العمولات والمصروفات</div></div>
+    <div class="card kpi"><div class="l">إيراد النهارده</div><div class="v num" id="k-rev">${egp(TODAY.rev)}</div><div class="d muted">بيتحدث مع كل فاتورة</div></div>
+    <div class="card kpi"><div class="l">عملاء النهارده</div><div class="v num" id="k-cl">${TODAY.cl}</div><div class="d muted">متوسط الفاتورة <span class="num" id="k-avg">${TODAY.cl?egp(TODAY.rev/TODAY.cl):'-'}</span></div></div>
+    <div class="card kpi"><div class="l">الكراسي دلوقتي</div><div class="v num">${busy} / ${on}</div><div class="d muted">${QUEUE.length} في الطابور</div></div>
+    <div class="card kpi"><div class="l">صافي ربح الشهر لحد دلوقتي</div><div class="v num">${egp(net)}</div><div class="d muted">بعد العمولات والمصروفات</div></div>
   </div>
-  <div class="card" style="margin-top:16px"><div class="sec-h"><h2>مؤشرات الأداء</h2><span class="small muted">نفس المؤشرات اللي السلاسل الكبيرة بتتابعها · الشهر الحالي</span></div>
-    <div class="kv kpi5">${[['بيحجزوا الزيارة الجاية قبل ما يمشوا','62%','الهدف 70%'],['إشغال الكراسي','71%','دقايق شغل ÷ دقايق متاحة'],['منتجات لكل عميل','79 ج.م','مبيعات المنتجات ÷ العملاء'],['متوسط الانتظار','11 دقيقة','للـ walk-in'],['مشيوا من غير ما يحلقوا','3 النهارده','بسبب الانتظار'],['عملاء جداد رجعوا خلال 60 يوم','54%','']].map(([l,v,s])=>`<div><small>${l}</small><b class="num" style="font-size:1.15rem">${v}</b>${s?`<small>${s}</small>`:''}</div>`).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><div class="sec-h"><h2>مؤشرات الشهر</h2><span class="small muted">بتتحسب لوحدها من الفواتير والمصروفات</span></div>
+    <div class="kv kpi5">${[['فواتير الشهر',fmt(mInv),''],['إيراد الشهر',egp(mRev),''],['متوسط الفاتورة',mInv?egp(mRev/mInv):'-',''],['منتجات لكل فاتورة',mInv?egp(PRODUCT_SALES/mInv):'-',''],['أكتر خدمة اتطلبت',topS?topS[0]:'-',topS?topS[1]+' مرة':''],['مصروفات الشهر',egp(expTotal()),'']].map(([l,v,s])=>`<div><small>${l}</small><b class="num" style="font-size:1.15rem">${v}</b>${s?`<small>${s}</small>`:''}</div>`).join('')}</div></div>
   <div class="grid two" style="margin-top:16px">
     <div class="card"><div class="sec-h"><h2>الدخل والمصروف · آخر 14 يوم</h2><div class="legend"><span><i class="sw" style="background:var(--mocha)"></i>الدخل</span><span><i class="sw" style="background:var(--stone)"></i>المصروف</span></div></div><div id="chart"></div></div>
     <div class="card"><h2>طرق الدفع النهارده</h2>
@@ -774,41 +800,34 @@ R.dashboard=()=>{
     </div>
   </div>
   <div class="card" style="margin-top:16px"><div class="sec-h"><h2>الكراسي لايف</h2><div class="legend"><span><i class="dot busy"></i>شغال</span><span><i class="dot free"></i>فاضي</span><span><i class="dot off"></i>إجازة</span></div></div>
-    <div class="chairs">${BARBERS.map(b=>`<div class="chair"><div class="n">${b.n}<i class="dot ${b.st}"></i></div><div class="s">${b.st==='busy'?`${b.sv} · ${b.cl}`:b.st==='free'?'جاهز لعميل':'إجازة النهارده'}</div><div class="s num">${b.st==='busy'?`من ${b.min} دقيقة`:b.st==='free'?'حضر '+b.in:'&nbsp;'}</div></div>`).join('')}</div>
+    ${BARBERS.length?'':'<div class="empty">مفيش حلاقين متسجلين لسه. <a href="#barbers">ضيف أول حلاق</a></div>'}<div class="chairs">${BARBERS.map(b=>`<div class="chair"><div class="n">${b.n}<i class="dot ${b.st}"></i></div><div class="s">${b.st==='busy'?`${b.sv} · ${b.cl}`:b.st==='free'?'جاهز لعميل':'إجازة النهارده'}</div><div class="s num">${b.st==='busy'?`من ${b.min} دقيقة`:b.st==='free'&&b.in!=='-'?'حضر '+b.in:'&nbsp;'}</div></div>`).join('')}</div>
   </div>
   <div class="card" style="margin-top:16px"><div class="sec-h"><h2>ترتيب الحلاقين هذا الشهر</h2><a class="btn sm" href="#barbers">التفاصيل والعمولات</a></div>
     <div class="scroll"><table><thead><tr><th></th><th>الحلاق</th><th>عملاء</th><th>التارجت</th><th style="width:28%">التحقيق</th><th>المبيعات</th><th>العمولة</th></tr></thead><tbody>
-    ${sorted.map((b,i)=>{const c=commission(b),p=Math.min(100,b.mc/b.target*100);return `<tr><td class="rank num">${i+1}</td><td><b>${b.n}</b></td><td class="num">${b.mc}</td><td class="num">${b.target}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><i class="${c.hit?'hit':''}" style="width:${p}%"></i></div><span class="num small">${Math.round(b.mc/b.target*100)}%</span></div></td><td class="num">${egp(b.ms)}</td><td class="num">${egp(c.total)}${c.hit?' <span class="pill good">+بونص</span>':''}</td></tr>`}).join('')}
-    </tbody></table></div>
+    ${sorted.map((b,i)=>{const c=commission(b),p=b.target?Math.min(100,b.mc/b.target*100):0;return `<tr><td class="rank num">${i+1}</td><td><b>${b.n}</b></td><td class="num">${b.mc}</td><td class="num">${b.target}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><i class="${c.hit?'hit':''}" style="width:${p}%"></i></div><span class="num small">${b.target?Math.round(b.mc/b.target*100):0}%</span></div></td><td class="num">${egp(b.ms)}</td><td class="num">${egp(c.total)}${c.hit?' <span class="pill good">+بونص</span>':''}</td></tr>`}).join('')}
+    </tbody></table></div>${BARBERS.length?'':'<div class="empty">الترتيب هيظهر أول ما تضيف حلاقين وتعمل فواتير</div>'}
   </div>`;
 };
 A.dashboard=()=>{
-  const days=[];let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
-  for(let i=0;i<14;i++){const wk=[4,5].includes((i+3)%7);days.push({inc:17000+rnd()*7000+(wk?6000:0),exp:9000+rnd()*4000+(i===4?14000:0)})}
-  days[13].inc=TODAY.rev;
-  const W=640,H=230,pl=44,pb=26,pt=10,max=32000,bw=(W-pl-10)/14;
+  const days=[];for(let i=13;i>=0;i--){const d=new Date(NOW);d.setDate(d.getDate()-i);const k=ymd(d);days.push({k,dn:d.getDate(),inc:LEDGER.filter(l=>l.date===k).reduce((s,l)=>s+l.net,0),exp:EXP.filter(e=>e[2]===k).reduce((s,e)=>s+e[1],0)})}
+  days.reverse();
+  const top=Math.max(1000,...days.map(d=>Math.max(d.inc,d.exp)));const stp=Math.pow(10,Math.floor(Math.log10(top)));const max=Math.ceil(top/stp)*stp;
+  const W=640,H=230,pl=44,pb=26,pt=10,bw=(W-pl-10)/14;
   const y=v=>pt+(H-pt-pb)*(1-v/max);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="الدخل والمصروف">`;
-  for(const t of [0,10000,20000,30000]){s+=`<line x1="${pl}" x2="${W-6}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(t)+4}" font-size="10" text-anchor="end">${t/1000}k</text>`}
+  for(const t of [0,max/4,max/2,max*3/4,max]){s+=`<line x1="${pl}" x2="${W-6}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(t)+4}" font-size="10" text-anchor="end">${t>=1000?Math.round(t/100)/10+'k':Math.round(t)}</text>`}
   days.forEach((d,i)=>{const x=W-6-(i+1)*bw+4;const w=(bw-8)/2;
     s+=`<rect x="${x+w}" y="${y(d.inc)}" width="${w}" height="${y(0)-y(d.inc)}" rx="2" fill="var(--mocha)"/><rect x="${x}" y="${y(d.exp)}" width="${w}" height="${y(0)-y(d.exp)}" rx="2" fill="var(--stone)"/>`;
-    if(i%2===1||i===13)s+=`<text x="${x+w}" y="${H-8}" font-size="10" text-anchor="middle">${i===13?'النهارده':(19+i-13+30)%30+1}</text>`});
-  s+='</svg>';$('#chart').innerHTML=s;
+    if(i%2===0)s+=`<text x="${x+w}" y="${H-8}" font-size="10" text-anchor="middle">${i===0?'النهارده':d.dn}</text>`});
+  s+='</svg>';$('#chart').innerHTML=s+(days.some(d=>d.inc||d.exp)?'':'<div class="small muted" style="text-align:center">الرسم هيتملا لوحده مع أول فاتورة وأول مصروف</div>');
 };
 /* ---------- bookings ---------- */
-function apps(){
-  const out=[];const names=['شريف','باسم','هشام','وليد','رامي','أيمن','حازم','ماجد','نبيل','عادل','تامر','حسام','فادي','جمال','إيهاب'];
-  const svcs=['قص شعر','قص + دقن','دقن','حمام زيت','تنظيف بشرة','بروتين','صبغة دقن'];let k=3;
-  BARBERS.forEach((b,bi)=>{if(b.st==='off')return;let t=12+(bi%3)*0.5;
-    while(t<23){k=(k*7+3)%97;const sv=svcs[k%svcs.length];const d=SERVICES.find(s=>s.n===sv).d/60;
-      if(k%5!==0)out.push({b:bi,start:t,dur:d,n:names[k%names.length],sv,src:['web','wa','desk'][k%3]});t+=d+(k%4)*0.25+0.25}});
-  return out;
-}
+function apps(){return []}
 R.bookings=()=>hdr('الحجوزات والطابور','جدول كل حلاق لوحده · الحجوزات المتداخلة ممنوعة من الداتابيز نفسها')+`
  <div class="grid two pair" style="margin-bottom:16px">
   <div class="card"><h2>حجز سريع</h2><p class="small muted" style="margin:4px 0 10px">اكتب رقم الموبايل الأول. لو العميل موجود بيفتح ملفه بدل ما يتسجل مرتين.</p>
     <div style="display:flex;gap:8px"><input type="tel" id="ph" placeholder="01xxxxxxxxx" inputmode="tel" dir="ltr" style="text-align:right"><button class="btn pri" id="phgo">بحث</button></div>
-    <div id="phres"></div><p class="small muted" style="margin:8px 0 0">جرب: 01012345678 أو أي رقم جديد</p></div>
+    <div id="phres"></div></div>
   <div class="card queue"><div class="sec-h"><h2>الطابور الذكي</h2><span class="pill n">QR على الباب + واتساب</span></div><ol id="q"></ol></div>
  </div>
  <div class="card"><div class="sec-h"><h2>جدول النهارده</h2><div class="legend"><span><i class="sw" style="background:var(--bronze)"></i>أونلاين</span><span><i class="sw" style="background:var(--good)"></i>واتساب</span><span><i class="sw" style="background:var(--mocha)"></i>الاستقبال</span></div></div>
@@ -819,22 +838,22 @@ A.bookings=()=>{
   h+=times;
   BARBERS.forEach((b,bi)=>{h+=`<div class="col">${'<div class="slot"></div>'.repeat(12)}${b.st==='off'?'<div class="ap" style="top:8px;bottom:8px;opacity:.5"><b>إجازة</b></div>':''}${list.filter(a=>a.b===bi).map(a=>`<div class="ap ${a.src}" style="top:${(a.start-12)*56+2}px;height:${a.dur*56-4}px"><b>${a.n}</b>${a.sv}</div>`).join('')}</div>`});
   h+=`<div class="now-line" style="top:${41+(17.6-12)*56}px"></div>`;
-  $('#sched').innerHTML=h;
+  $('#sched').innerHTML=BARBERS.length?h:'<div class="empty">الجدول هيظهر لما تضيف الحلاقين من صفحة الحلاقين والعمولات</div>';
   renderQ();
   const look=()=>{const raw=$('#ph').value.replace(/\D/g,'').replace(/^20/,'0').replace(/^(?=1)/,'0');const c=CLIENTS.find(c=>c.ph===raw);
     $('#phres').innerHTML=!raw?'':c?`<div class="found yes"><b>${c.n}</b> عميل موجود · ${c.v} زيارة · بيفضل ${c.fav}<br><span class="small">${c.cut}</span>${c.note?`<br><span class="small">⚠ ${c.note}</span>`:''}<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-q="${c.n}">ضيفه للطابور</button><a class="btn sm" href="#clients">فتح الملف</a></div></div>`
       :`<div class="found no">رقم جديد. هيتسجل عميل جديد بالرقم ده مرة واحدة بس.<div style="margin-top:8px;display:flex;gap:6px"><input type="text" id="nn" placeholder="اسم العميل"><button class="btn sm pri" id="addn">تسجيل وإضافة للطابور</button></div></div>`;
-    const qb=document.querySelector('[data-q]');if(qb)qb.onclick=()=>{QUEUE.push({n:qb.dataset.q,sv:'قص شعر',src:'الاستقبال'});renderQ();toast('اتضاف للطابور ووصله رسالة واتساب بدوره')};
-    const ab=$('#addn');if(ab)ab.onclick=()=>{const n=$('#nn').value.trim()||'عميل جديد';CLIENTS.push({n,ph:raw,v:0,last:0,avg:21,fav:'-',cut:'لسه',note:'',stamps:0,spent:0,tier:'جديد'});QUEUE.push({n,sv:'قص شعر',src:'الاستقبال'});renderQ();look();toast('العميل اتسجل واتضاف للطابور')}};
+    const qb=document.querySelector('[data-q]');if(qb)qb.onclick=()=>{QUEUE.push({n:qb.dataset.q,sv:'قص شعر',src:'الاستقبال'});renderQ();toast('اتضاف للطابور')};
+    const ab=$('#addn');if(ab)ab.onclick=()=>{const n=$('#nn').value.trim()||'عميل جديد';CLIENTS.push({n,ph:raw,v:0,last:0,avg:21,fav:'-',cut:'لسه',note:'',stamps:0,spent:0,tier:'جديد'});saveClients();QUEUE.push({n,sv:'قص شعر',src:'الاستقبال'});renderQ();look();toast('العميل اتسجل واتضاف للطابور')}};
   $('#phgo').onclick=look;$('#ph').onkeydown=e=>{if(e.key==='Enter')look()};
 };
 function renderQ(){const free=BARBERS.filter(b=>b.st==='free').map(b=>b.n);const soon=[...BARBERS].filter(b=>b.st==='busy').sort((a,b)=>b.min-a.min);
   $('#q').innerHTML=QUEUE.map((c,i)=>{const who=free[i]||(soon[i-free.length]?.n);const wait=i<free.length?0:(i-free.length+1)*8;
   return `<li><span class="qn num">${i+1}</span><div style="flex:1;min-width:0"><b>${c.n}</b> · ${c.sv}<div class="small muted">${c.src} · ${wait?`انتظار ~${wait} دقيقة`:'دوره دلوقتي'} · مع ${who||'أول حلاق يفضى'}</div></div>${i===0?'<button class="btn sm pri" id="callq">ادخل</button>':''}</li>`}).join('')||'<div class="empty">مفيش حد في الطابور</div>';
-  const c=$('#callq');if(c)c.onclick=()=>{const x=QUEUE.shift();renderQ();toast(`${x.n} اتنده عليه بالاسم على شاشة الصالة وواتساب`)}}
+  const c=$('#callq');if(c)c.onclick=()=>{const x=QUEUE.shift();renderQ();toast(`دور ${x.n}`)}}
 /* ---------- pos ---------- */
-let cart=[],cat='شعر',pay='كاش',coupon=0,posClient=null;
-R.pos=()=>hdr('الكاشير','كل خدمة مربوطة بالحلاق اللي عملها، والسعر حسب مستواه، والعمولة بتتحسب وقت الدفع')+`
+let cart=[],cat='المفضلة',pay='كاش',coupon=0,posClient=null;
+R.pos=()=>hdr('الكاشير','كل خدمة مربوطة بالحلاق اللي عملها، والسعر حسب مستواه، والعمولة بتتحسب وقت الدفع')+(BARBERS.length?'':`<div class="card" style="margin-bottom:16px;border-color:var(--warn)"><b>مفيش حلاقين متسجلين لسه.</b> ${role==='cashier'?'اطلب من المدير يضيفهم.':'ضيفهم الأول من <a href="#barbers">الحلاقين والعمولات</a>، وبعدها تقدر تعمل فواتير.'}</div>`)+`
  <div class="grid pos">
   <div class="card"><div class="tabs" id="cats"></div><div class="svc" id="svc"></div></div>
   <div class="card"><h2>الفاتورة</h2>
@@ -842,49 +861,59 @@ R.pos=()=>hdr('الكاشير','كل خدمة مربوطة بالحلاق الل
    <div id="pcl" class="small muted"></div>
    <div class="cart" id="cart"></div>
    <div id="tots"></div>
-   <div style="display:flex;gap:6px;margin:10px 0"><input type="text" id="cp" placeholder="كوبون (جرب GROOM10)" dir="ltr" style="text-align:right"><button class="btn sm" id="cpb">تطبيق</button></div>
+   <div style="display:flex;gap:6px;margin:10px 0"><input type="number" min="0" max="100" id="cp" placeholder="خصم % (لو فيه)" dir="ltr" style="text-align:right"><button class="btn sm" id="cpb">تطبيق</button></div>
    <div class="pay" id="pay"></div>
    <button class="btn pri" id="checkout" style="width:100%;margin-top:12px;padding:12px">تحصيل وطباعة</button>
   </div>
  </div>`;
 A.pos=()=>{
-  const cats=[...new Set(SERVICES.map(s=>s.c))];
+  const cats=['المفضلة',...new Set(SERVICES.map(s=>s.c))];if(!cats.includes(cat))cat='المفضلة';
   $('#cats').innerHTML=cats.map(c=>`<button class="tab ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
   $('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;A.pos()}};
-  $('#svc').innerHTML=SERVICES.filter(s=>s.c===cat).map(s=>`<button data-s="${s.n}"><b>${s.n}</b><span class="p num">${egp(s.p)}${s.d?` · ${s.d} د`:''}</span></button>`).join('');
-  $('#svc').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SERVICES.find(x=>x.n===b.dataset.s);
+  $('#svc').innerHTML=(cat==='المفضلة'?FAV.map(n=>SERVICES.find(x=>x.n===n)).filter(Boolean):SERVICES.filter(s=>s.c===cat)).map(s=>`<button data-s="${s.n}"><b>${s.n}</b><span class="p num">${s.p?egp(s.p):'<span style="color:var(--warn)">من غير سعر</span>'}${s.d?` · ${s.d} د`:''}</span></button>`).join('');
+  $('#svc').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;if(!BARBERS.length){toast('لازم يتضاف حلاق واحد على الأقل الأول');return}{const sx=SERVICES.find(x=>x.n===b.dataset.s);if(sx&&!sx.p){toast('الخدمة دي لسه من غير سعر. المدير يحطه من صفحة الخدمات والأسعار');return}}const s=SERVICES.find(x=>x.n===b.dataset.s);
     const def=posClient?BARBERS.findIndex(x=>x.n===posClient.fav):BARBERS.findIndex(x=>x.st==='free');cart.push({s,b:Math.max(0,def)});drawCart()};
   $('#pay').innerHTML=['كاش','فيزا','فودافون كاش','إنستاباي'].map(p=>`<button data-p="${p}" class="${p===pay?'on':''}">${p}</button>`).join('');
   $('#pay').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pay=b.dataset.p;[...$('#pay').children].forEach(x=>x.classList.toggle('on',x===b))}};
-  $('#cpb').onclick=()=>{if($('#cp').value.trim().toUpperCase()==='GROOM10'){coupon=10;toast('خصم 10% اتطبق')}else{coupon=0;toast('الكوبون مش صالح')}drawCart()};
-  $('#pphb').onclick=()=>{const raw=$('#pph').value.replace(/\D/g,'');posClient=CLIENTS.find(c=>c.ph===raw)||null;
-    $('#pcl').innerHTML=posClient?`<span class="pill good">${posClient.n}</span> ${posClient.stamps}/10 طوابع · الحلاق المفضل ${posClient.fav}${posClient.stamps===9?' · <b>الزيارة دي القصة مجانية</b>':''}`:(raw?'<span class="pill warn">عميل جديد</span>':'');drawCart()};
+  $('#cpb').onclick=()=>{coupon=Math.min(100,Math.max(0,+$('#cp').value||0));toast(coupon?`خصم ${coupon}% اتطبق`:'الخصم اتشال');drawCart()};
+  const showCl=()=>{$('#pcl').innerHTML=`<span class="pill good">${posClient.n}</span> ${RULES.loyal>1?`${posClient.stamps}/${RULES.loyal} طوابع · `:''}الحلاق المفضل ${posClient.fav}${RULES.loyal>1&&posClient.stamps===RULES.loyal-1?' · <b>الزيارة دي القصة مجانية</b>':''}`};
+  $('#pphb').onclick=()=>{const raw=normPhone($('#pph').value);posClient=CLIENTS.find(c=>c.ph===raw)||null;
+    if(posClient)showCl();
+    else if(!raw)$('#pcl').innerHTML='';
+    else if(!/^01[0125]\d{8}$/.test(raw))$('#pcl').innerHTML='<span class="pill warn">الرقم مش مظبوط</span> لازم 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
+    else{$('#pcl').innerHTML=`<span class="pill warn">رقم جديد</span><div style="display:flex;gap:6px;margin-top:6px"><input type="text" id="pnm" placeholder="اسم العميل"><button class="btn sm pri" id="pnb">سجّل واربط</button></div>`;
+      $('#pnb').onclick=()=>{const n=$('#pnm').value.trim();if(!n){$('#pnm').focus();return}
+        const ex=CLIENTS.find(c=>c.ph===raw);if(ex){posClient=ex}else{posClient={n,ph:raw,v:0,last:0,avg:21,fav:(BARBERS.find(b=>b.st==='free')||{n:'-'}).n,cut:'لسه ما اتسجلتش',note:'',stamps:0,spent:0,tier:'جديد'};CLIENTS.unshift(posClient)}
+        showCl();toast('العميل اتسجل واترابط بالفاتورة');drawCart()}}
+    drawCart()};
   $('#checkout').onclick=checkout;drawCart();
 };
-function totals(){const sub=cart.reduce((s,l)=>s+lp(l),0);let free=0;if(posClient&&posClient.stamps===9){const h=cart.find(l=>l.s.n==='قص شعر'||l.s.n==='قص + دقن');if(h)free=SERVICES.find(s=>s.n==='قص شعر').p}
+function totals(){const sub=cart.reduce((s,l)=>s+lp(l),0);let free=0;const LY=+RULES.loyal||0;if(LY>1&&posClient&&posClient.stamps===LY-1){const h=cart.find(l=>l.s.n==='قص شعر'||l.s.n==='قص + دقن');if(h)free=(SERVICES.find(s=>s.n==='قص شعر')||{p:0}).p}
   const disc=(sub-free)*coupon/100;return {sub,free,disc,total:sub-free-disc}}
 function drawCart(){
   $('#cart').innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><div><b>${l.s.n}</b><div class="small muted num">${egp(lp(l))}${lp(l)!==l.s.p?` · سعر ${BARBERS[l.b].tier}`:''}</div></div><select data-i="${i}" aria-label="الحلاق">${BARBERS.filter(b=>b.st!=='off').map(b=>`<option value="${BARBERS.indexOf(b)}" ${BARBERS.indexOf(b)===l.b?'selected':''}>${b.n} · ${b.tier}</option>`).join('')}</select><button class="x" data-r="${i}" aria-label="حذف">×</button></div>`).join(''):'<div class="empty">اختار خدمة أو منتج من الشمال</div>';
   $('#cart').onchange=e=>{const s=e.target.closest('[data-i]');if(s){cart[s.dataset.i].b=+s.value;drawCart()}};
   $('#cart').onclick=e=>{const r=e.target.closest('[data-r]');if(r){cart.splice(+r.dataset.r,1);drawCart()}};
   const t=totals();
-  $('#tots').innerHTML=`<div class="tot small"><span>الإجمالي</span><span class="num">${egp(t.sub)}</span></div>${t.free?`<div class="tot small up"><span>قصة مجانية (ولاء)</span><span class="num">-${egp(t.free)}</span></div>`:''}${t.disc?`<div class="tot small up"><span>خصم كوبون ${coupon}%</span><span class="num">-${egp(t.disc)}</span></div>`:''}<div class="tot big"><span>المطلوب</span><span class="num">${egp(t.total)}</span></div>`;
+  $('#tots').innerHTML=`<div class="tot small"><span>الإجمالي</span><span class="num">${egp(t.sub)}</span></div>${t.free?`<div class="tot small up"><span>قصة مجانية (ولاء)</span><span class="num">-${egp(t.free)}</span></div>`:''}${t.disc?`<div class="tot small up"><span>خصم ${coupon}%</span><span class="num">-${egp(t.disc)}</span></div>`:''}<div class="tot big"><span>المطلوب</span><span class="num">${egp(t.total)}</span></div>`;
 }
 function checkout(){
   if(!cart.length){toast('الفاتورة فاضية');return}
   const t=totals();const ratio=t.sub?t.total/t.sub:1;const per={};
-  cart.forEach(l=>{const b=BARBERS[l.b];const amt=lp(l)*ratio;const pct=l.s.prod?10:b.pct;per[b.n]=(per[b.n]||0)+amt*pct/100;
-    b.ms+=amt;if(l.s.prod){const st=STOCK.find(x=>x.id===l.s.prod);if(st)st.q=Math.max(0,st.q-1)}});
-  const bs=new Set(cart.filter(l=>!l.s.prod).map(l=>l.b));bs.forEach(i=>BARBERS[i].mc++);
-  TODAY.rev+=t.total;TODAY.cl++;TODAY.pay[pay]+=t.total;
-  if(posClient){posClient.stamps=t.free?0:Math.min(9,posClient.stamps+1);posClient.v++;posClient.last=0;posClient.spent+=t.total}
-  const no=String(10482+TODAY.cl);
+  cart.forEach(l=>{const b=BARBERS[l.b];const amt=lp(l)*ratio;const pct=l.s.prod?(+RULES.prod||0):b.pct;per[b.n]=(per[b.n]||0)+amt*pct/100;
+    if(l.s.prod){const st=STOCK.find(x=>x.id===l.s.prod);if(st)st.q=Math.max(0,st.q-1)}});
+  const invNo=(LEDGER.length?Math.max(...LEDGER.map(l=>l.inv)):10000)+1;
+  cart.forEach(l=>{const b=BARBERS[l.b];const price=lp(l);const net=Math.round(price*ratio);const pct=l.s.prod?(+RULES.prod||0):b.pct;
+    LEDGER.push({inv:invNo,date:TODAY_S,day:+TODAY_S.slice(8),br:'الفرع الرئيسي',b:b.n,bi:l.b,sv:l.s.n,cat:l.s.c,prod:!!l.s.prod,price,disc:price-net,net,pay,cl:posClient?posClient.n:'عميل بدون رقم',comm:net*pct/100,pct})});
+  saveLedger();recompute();saveStock();
+  if(posClient){posClient.stamps=t.free?0:(+RULES.loyal>1?Math.min(RULES.loyal-1,posClient.stamps+1):posClient.stamps+1);posClient.v++;posClient.last=0;posClient.lastD=TODAY_S;posClient.spent+=t.total;saveClients()}
+  const no=String(invNo);
   $('#layer').innerHTML=`<div class="modal" id="md"><div class="receipt" role="dialog" aria-label="الإيصال">
    <div class="lg">${AR_ESP}</div><div class="c">الفرع الرئيسي · إيصال رقم <span class="num">${no}</span></div><hr>
    ${cart.map(l=>`<div class="r"><span>${l.s.n} <span class="c">(${BARBERS[l.b].n})</span></span><span class="num">${fmt(lp(l))}</span></div>`).join('')}<hr>
    ${t.free?`<div class="r"><span>قصة مجانية (ولاء)</span><span class="num">-${fmt(t.free)}</span></div>`:''}${t.disc?`<div class="r"><span>خصم</span><span class="num">-${fmt(t.disc)}</span></div>`:''}
    <div class="r" style="font-weight:700;font-size:1rem"><span>الإجمالي</span><span class="num">${egp(t.total)}</span></div><div class="r"><span>طريقة الدفع</span><span>${pay}</span></div>
-   ${posClient?`<div class="r"><span>طوابع الولاء</span><span class="num">${posClient.stamps}/10</span></div>`:''}<hr>
+   ${posClient&&RULES.loyal>1?`<div class="r"><span>طوابع الولاء</span><span class="num">${posClient.stamps}/${RULES.loyal}</span></div>`:''}<hr>
    <div class="c" style="text-align:start"><b>داخلي، مش بيطبع للعميل:</b><br>${Object.entries(per).map(([n,v])=>`عمولة ${n}: <span class="num">${egp(v)}</span>`).join('<br>')}</div><hr>
    <div class="c">مكان QR الإيصال الإلكتروني (المرحلة الجاية)</div>
    <button class="btn pri" id="mdc" style="width:100%;margin-top:12px">تم</button></div></div>`;
@@ -893,17 +922,50 @@ function checkout(){
 }
 /* ---------- barbers ---------- */
 R.barbers=()=>{
-  const list=role==='barber'?BARBERS.filter(b=>b.n==='كريم'):BARBERS;
-  return hdr(role==='barber'?'أرقامي':'الحلاقين والعمولات',role==='barber'?'كريم · الحلاق شايف أرقامه هو بس':'نسبة لكل حلاق، وبونص 5% لما يعدي التارجت')+`
+  const list=role==='barber'?BARBERS.slice(0,1):BARBERS;
+  const mgr=role!=='barber';
+  return hdr(role==='barber'?'أرقامي':'الحلاقين والعمولات',role==='barber'?`${BARBERS[0]?BARBERS[0].n+' · ':''}الحلاق شايف أرقامه هو بس`:'كل حلاق ونسبته وتارجته، والقواعد إنت اللي بتحطها')+(mgr?`
+  <div class="card" style="margin-bottom:16px"><div class="sec-h"><h2>إضافة موظف جديد</h2><span class="small muted">النسبة والتارجت والمرتب بتحطهم إنت، وتقدر تغيرهم من الجدول تحت في أي وقت</span></div>
+   <form id="addb" class="addf" novalidate>
+    <div><label for="bn">الاسم</label><input type="text" id="bn" placeholder="مثلا: إبراهيم" autocomplete="off"></div>
+    <div><label for="bp">رقم الموبايل</label><input type="tel" id="bp" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" inputmode="tel" autocomplete="off"></div>
+    <div><label for="bj">الوظيفة</label><select class="in" id="bj"><option>حلاق</option><option>استقبال / كاشير</option><option>عامل / مساعد</option></select></div>
+    <div class="bonly"><label for="bt">المستوى</label><select class="in" id="bt"><option>حلاق</option><option>سينيور</option><option>ماستر</option></select></div>
+    <div class="bonly"><label for="bc">نسبة العمولة %</label><input type="number" id="bc" min="0" max="100" placeholder="مثلا 30" inputmode="numeric"></div>
+    <div class="bonly"><label for="bg">تارجت الشهر (عدد عملاء)</label><input type="number" id="bg" min="0" placeholder="مثلا 200" inputmode="numeric"></div>
+    <div><label for="bs">مرتب ثابت (لو فيه)</label><input type="number" id="bs" min="0" placeholder="ج.م" inputmode="numeric"></div>
+    <button class="btn pri" type="submit">إضافة الموظف</button>
+   </form><div id="bmsg"></div></div>`:'')+`
   <div class="card"><div class="scroll"><table><thead><tr><th>الحلاق</th><th>المستوى</th><th>التقييم</th><th>بيحجز تاني</th><th>الحضور النهارده</th><th>عملاء الشهر</th><th>التارجت</th><th>المبيعات</th><th>النسبة</th><th>العمولة الأساسية</th><th>بونص التارجت</th><th>المستحق</th></tr></thead><tbody>
-  ${list.map(b=>{const c=commission(b);return `<tr><td><b>${b.n}</b></td><td><span class="pill ${b.tier==='ماستر'?'good':b.tier==='سينيور'?'warn':'n'}">${b.tier}</span></td><td class="num">★ ${b.rate}</td><td class="num">${b.rb}%</td><td>${b.st==='off'?'<span class="pill n">إجازة</span>':`<span class="num">${b.in}</span> ${b.in>'12:15'?'<span class="pill warn">متأخر</span>':''}`}</td><td class="num">${b.mc}</td><td><div class="bar"><i class="${c.hit?'hit':''}" style="width:${Math.min(100,b.mc/b.target*100)}%"></i></div><span class="small num muted">${b.mc} من ${b.target}</span></td><td class="num">${egp(b.ms)}</td><td class="num">${b.pct}%</td><td class="num">${egp(c.base)}</td><td class="num">${c.hit?egp(c.bonus):'<span class="muted">-</span>'}</td><td class="num"><b>${egp(c.total)}</b></td></tr>`}).join('')}
-  </tbody></table></div></div>
-  <div class="grid four" style="margin-top:16px">
-   <div class="card"><h2>مستويات الحلاقين</h2><p class="small" style="margin:8px 0 0">زي Murdock في لندن: نفس الخدمة سعرها بيختلف حسب مستوى الحلاق. حلاق بالسعر الأساسي، سينيور +15%، ماستر +30%. الترقية بتتسجل بعد تقييم وتدريب، والسعر بيتغير لوحده.</p></div>
-   <div class="card"><h2>قواعد العمولة</h2><p class="small" style="margin:8px 0 0">نسبة أساسية لكل حلاق على الخدمات، و10% على المنتجات اللي بيبيعها. لو عدى التارجت الشهري بياخد 5% زيادة على كل مبيعات الشهر. الأرقام دي بتتحفظ مع كل فاتورة، فتغيير النسبة بعدين مش بيغير الحسابات القديمة.</p></div>
-   <div class="card"><h2>الحضور والخصومات</h2><p class="small" style="margin:8px 0 0">الحلاق بيسجل حضوره من موبايله على شبكة الفرع. التأخير، الإجازات، السلف والخصومات بتتسجل وبتنزل في مرتب آخر الشهر.</p></div>
-   <div class="card"><h2>أبلكيشن الحلاق</h2><p class="small" style="margin:8px 0 0">كل حلاق شايف جدوله وعملاءه وعمولته لحد النهارده وترتيبه. اختار "حلاق" من القائمة عشان تشوف اللي هو شايفه.</p></div>
-  </div>`};
+  ${list.map(b=>{const c=commission(b);return `<tr><td><b>${b.n}</b></td><td>${mgr?`<select class="in" data-bt="${BARBERS.indexOf(b)}" style="width:auto;padding:4px 6px">${['حلاق','سينيور','ماستر'].map(t=>`<option ${t===b.tier?'selected':''}>${t}</option>`).join('')}</select>`:`<span class="pill ${b.tier==='ماستر'?'good':b.tier==='سينيور'?'warn':'n'}">${b.tier}</span>`}</td><td class="num">${b.rate?'★ '+b.rate:'-'}</td><td class="num">${b.rb?b.rb+'%':'-'}</td><td>${b.st==='off'?'<span class="pill n">إجازة</span>':`<span class="num">${b.in}</span> ${/^\d/.test(b.in)&&b.in>'12:15'?'<span class="pill warn">متأخر</span>':''}`}</td><td class="num">${b.mc}</td><td><div class="bar"><i class="${c.hit?'hit':''}" style="width:${Math.min(100,b.mc/b.target*100)}%"></i></div><span class="small num muted">${b.mc} من ${mgr?`<input type="number" min="0" data-bg="${BARBERS.indexOf(b)}" value="${b.target}" style="width:64px;padding:2px 4px" aria-label="التارجت">`:b.target}</span></td><td class="num">${egp(b.ms)}</td><td class="num">${mgr?`<input type="number" min="0" max="100" data-bc="${BARBERS.indexOf(b)}" value="${b.pct}" style="width:58px;padding:2px 4px" aria-label="النسبة">%`:b.pct+'%'}</td><td class="num">${egp(c.base)}</td><td class="num">${c.hit?egp(c.bonus):'<span class="muted">-</span>'}</td><td class="num"><b>${egp(c.total)}</b></td></tr>`}).join('')}
+  </tbody></table></div>${list.length?'':`<div class="empty">${mgr?'مفيش حلاقين لسه. ضيف أول حلاق من الفورم اللي فوق.':'لسه مفيش أرقام.'}</div>`}</div>
+  ${mgr?`<div class="card" style="margin-top:16px"><h2>باقي الموظفين</h2><div class="scroll"><table style="margin-top:8px"><thead><tr><th>الاسم</th><th>الوظيفة</th><th>الموبايل</th><th>المرتب</th></tr></thead><tbody>${STAFF_EXTRA.length?'':'<tr><td colspan="4" class="muted">مفيش موظفين استقبال أو عمال لسه</td></tr>'}${STAFF_EXTRA.map(x=>`<tr><td><b>${x.n}</b></td><td><span class="pill n">${x.j}</span></td><td class="num" dir="ltr" style="text-align:right">${x.ph}</td><td class="num">${x.sal?egp(x.sal):'-'}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+  ${mgr?`<div class="card" style="margin-top:16px"><div class="sec-h"><h2>نظام العمولات والقواعد</h2><span class="small muted">سيب الخانة فاضية أو 0 لو القاعدة مش مطبقة عندكم. أي تعديل بيمشي على الفواتير الجاية بس</span></div>
+   <div class="addf" style="margin-top:10px">
+    <div><label for="r_sen">زيادة سعر السينيور %</label><input type="number" min="0" id="r_sen" data-rule="sen" value="${RULES.sen||''}" placeholder="مثلا 15"></div>
+    <div><label for="r_mas">زيادة سعر الماستر %</label><input type="number" min="0" id="r_mas" data-rule="mas" value="${RULES.mas||''}" placeholder="مثلا 30"></div>
+    <div><label for="r_prod">عمولة الحلاق على المنتجات %</label><input type="number" min="0" id="r_prod" data-rule="prod" value="${RULES.prod||''}" placeholder="مثلا 10"></div>
+    <div><label for="r_bonus">بونص لما يعدي التارجت %</label><input type="number" min="0" id="r_bonus" data-rule="bonus" value="${RULES.bonus||''}" placeholder="من مبيعات الشهر"></div>
+    <div><label for="r_loyal">الزيارة المجانية للعميل رقم</label><input type="number" min="0" id="r_loyal" data-rule="loyal" value="${RULES.loyal||''}" placeholder="مثلا 10"></div>
+   </div>
+   <p class="small muted" style="margin:10px 0 0">نسبة العمولة الأساسية والتارجت بيتحطوا لكل حلاق لوحده في الجدول اللي فوق.</p></div>`:''}`};
+A.barbers=()=>{document.querySelectorAll('[data-rule]').forEach(el=>el.onchange=()=>{RULES[el.dataset.rule]=Math.max(0,+el.value||0);saveRules();go();toast('القاعدة اتحفظت')});const f=$('#addb');if(!f)return;
+  const tog=()=>document.querySelectorAll('#addb .bonly').forEach(x=>x.style.display=$('#bj').value==='حلاق'?'':'none');$('#bj').onchange=tog;tog();
+  const upd=(sel,key,fn)=>document.querySelectorAll(sel).forEach(el=>el.onchange=()=>{const b=BARBERS[+el.dataset[key]];fn(b,el.value);saveStaff();go();toast(`اتحفظ التعديل على ${b.n}`)});
+  upd('[data-bt]','bt',(b,v)=>b.tier=v);upd('[data-bg]','bg',(b,v)=>b.target=Math.max(0,Math.round(+v||0)));upd('[data-bc]','bc',(b,v)=>b.pct=Math.min(100,Math.max(0,+v||0)));
+  f.onsubmit=e=>{e.preventDefault();const n=$('#bn').value.trim(),ph=normPhone($('#bp').value),j=$('#bj').value,m=$('#bmsg');
+   if(!n){m.innerHTML='<div class="found no">اكتب اسم الموظف.</div>';$('#bn').focus();return}
+   if(!/^01[0125]\d{8}$/.test(ph)){m.innerHTML='<div class="found no">الرقم لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.</div>';$('#bp').focus();return}
+   if(BARBERS.some(b=>b.n===n)||STAFF_EXTRA.some(x=>x.n===n)){m.innerHTML='<div class="found no">فيه موظف بنفس الاسم. زوّد اسم العيلة عشان يتفرقوا.</div>';return}
+   const sal=Math.max(0,+$('#bs').value||0);
+   if(j==='حلاق'){const pct=+$('#bc').value,tg=+$('#bg').value;
+    if(!(pct>0)){m.innerHTML='<div class="found no">اكتب نسبة العمولة.</div>';$('#bc').focus();return}
+    if(!(tg>0)){m.innerHTML='<div class="found no">اكتب تارجت الشهر.</div>';$('#bg').focus();return}
+    BARBERS.push({n,ph,tier:$('#bt').value,rate:0,rb:0,pct,target:Math.round(tg),sal,mc:0,ms:0,ps:0,st:'free',in:'-'})}
+   else STAFF_EXTRA.push({n,j,ph,sal});
+   USERS.push({n,u:'u'+ph.slice(-4),r:j==='حلاق'?'حلاق':j==='استقبال / كاشير'?'موظف استقبال':'عامل',br:'الفرع الرئيسي'});
+   saveStaff();saveUsers();go();toast(`${n} اتضاف`)};
+};
 /* ---------- clients ---------- */
 let selC=0;
 R.clients=()=>hdr('العملاء والولاء','ملف لكل عميل: القصة المفضلة، الحلاق، الملاحظات، والزيارات')+`
@@ -918,112 +980,157 @@ R.clients=()=>hdr('العملاء والولاء','ملف لكل عميل: ال�
  <div class="grid cl"><div class="card"><input type="text" id="cs" placeholder="بحث بالاسم أو الرقم"><div class="clist" id="clist" style="margin-top:8px"></div></div><div class="card" id="cd"></div></div>`;
 function normPhone(v){let d=(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(4);else if(d.startsWith('20'))d=d.slice(2);if(d.length===10&&d[0]==='1')d='0'+d;return d}
 A.clients=()=>{const draw=()=>{const q=($('#cs').value||'').trim();const L=CLIENTS.map((c,i)=>({c,i})).filter(({c})=>!q||c.n.includes(q)||c.ph.includes(q));
-  $('#clist').innerHTML=L.map(({c,i})=>`<button data-c="${i}" class="${i===selC?'on':''}"><span><b>${c.n}</b><br><span class="small muted num" dir="ltr">${c.ph}</span></span>${c.last>c.avg+7?'<span class="pill warn">اتأخر</span>':`<span class="pill n">${c.tier}</span>`}</button>`).join('');
-  const c=CLIENTS[selC];const late=c.last>c.avg+7;
+  $('#clist').innerHTML=L.map(({c,i})=>`<button data-c="${i}" class="${i===selC?'on':''}"><span><b>${c.n}</b><br><span class="small muted num" dir="ltr">${c.ph}</span></span>${c.v>1&&c.last>c.avg+7?'<span class="pill warn">اتأخر</span>':`<span class="pill n">${c.tier}</span>`}</button>`).join('');
+  if(!CLIENTS.length){$('#cd').innerHTML='<div class="empty">مفيش عملاء لسه. ضيف أول عميل من الفورم اللي فوق، أو من الكاشير وإنت بتعمل الفاتورة.</div>';return}if(selC>=CLIENTS.length)selC=0;const c=CLIENTS[selC];const late=c.v>1&&c.last>c.avg+7;
   $('#cd').innerHTML=`<div class="sec-h"><div><h2>${c.n}</h2><span class="small muted num" dir="ltr">${c.ph}</span></div><span style="display:flex;gap:6px;flex-wrap:wrap">${c.mem?`<span class="pill warn">عضوية ${c.mem}</span>`:''}<span class="pill good">${c.tier}</span></span></div>
-   <div class="kv"><div><small>الزيارات</small><b class="num">${c.v}</b></div><div><small>إجمالي الصرف</small><b class="num">${egp(c.spent)}</b></div><div><small>آخر زيارة</small><b class="num">${c.last===0?'النهارده':`من ${c.last} يوم`}</b></div><div><small>بيحلق كل</small><b class="num">${c.avg} يوم</b></div><div><small>الحلاق المفضل</small><b>${c.fav}</b></div><div><small>النقاط</small><b class="num">${Math.round(c.spent/10)}</b></div></div>
+   <div class="kv"><div><small>الزيارات</small><b class="num">${c.v}</b></div><div><small>إجمالي الصرف</small><b class="num">${egp(c.spent)}</b></div><div><small>آخر زيارة</small><b class="num">${!c.v?'لسه':c.last===0?'النهارده':`من ${c.last} يوم`}</b></div><div><small>بيحلق كل</small><b class="num">${c.avg} يوم</b></div><div><small>الحلاق المفضل</small><b>${c.fav}</b></div></div>
    <h3 style="margin:16px 0 6px">القصة المفضلة</h3><p style="margin:0">${c.cut}</p>
    ${c.note?`<div class="note" style="margin-top:10px">⚠ ${c.note}</div>`:''}
-   <h3 style="margin:16px 0 8px">كارت الولاء: القصة العاشرة مجانية</h3><div class="stamps">${Array.from({length:10},(_,i)=>`<i class="${i<c.stamps?'on':''}">${i===9?'مجانا':i+1}</i>`).join('')}</div>
-   ${late?`<div class="found no" style="margin-top:14px">العميل عادته يحلق كل ${c.avg} يوم، وبقاله ${c.last} يوم. السيستم هيبعتله رسالة: "وحشتنا يا ${c.n.split(' ')[0]}، ${c.fav} فاضي بكرة الساعة 8، نحجزلك؟"<div style="margin-top:8px"><button class="btn sm pri" id="nudge">ابعت الرسالة دلوقتي</button></div></div>`:''}`;
-  const n=$('#nudge');if(n)n.onclick=()=>{toast('اتبعتت على واتساب (في العرض التجريبي)');n.disabled=true;n.textContent='اتبعتت'}};
+   ${RULES.loyal>1?`<h3 style="margin:16px 0 8px">كارت الولاء: الزيارة رقم ${RULES.loyal} مجانية</h3><div class="stamps">${Array.from({length:RULES.loyal},(_,i)=>`<i class="${i<c.stamps?'on':''}">${i===RULES.loyal-1?'مجانا':i+1}</i>`).join('')}</div>`:''}
+   ${late?`<div class="found no" style="margin-top:14px">العميل عادته يحلق كل ${c.avg} يوم، وبقاله ${c.last} يوم. ابعتله رسالة تفكره.<div style="margin-top:8px"><button class="btn sm pri" id="nudge">ابعتله على واتساب</button></div></div>`:''}`;
+  const n=$('#nudge');if(n)n.onclick=()=>{window.open('https://wa.me/2'+c.ph+'?text='+encodeURIComponent(`وحشتنا يا ${c.n.split(' ')[0]}، نحجزلك معاد؟ صالون محمود رجب`),'_blank');n.textContent='اتفتح واتساب'}};
   $('#cs').oninput=draw;$('#clist').onclick=e=>{const b=e.target.closest('[data-c]');if(b){selC=+b.dataset.c;draw()}};
   $('#addc').onsubmit=e=>{e.preventDefault();const n=$('#an').value.trim(),ph=normPhone($('#ap').value),m=$('#addmsg');
    if(!n){m.innerHTML='<div class="found no">اكتب اسم العميل.</div>';$('#an').focus();return}
    if(!/^01[0125]\d{8}$/.test(ph)){m.innerHTML='<div class="found no">الرقم لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.</div>';$('#ap').focus();return}
    const ex=CLIENTS.findIndex(c=>c.ph===ph);
    if(ex>=0){selC=ex;$('#cs').value='';draw();m.innerHTML=`<div class="found no">الرقم ده مسجل قبل كده باسم <b>${CLIENTS[ex].n}</b>. فتحتلك ملفه بدل ما يتكرر.</div>`;return}
-   CLIENTS.unshift({n,ph,v:0,last:0,avg:21,fav:$('#ab').value,cut:'لسه ما اتسجلتش',note:$('#ax').value.trim(),stamps:0,spent:0,tier:'جديد'});
-   selC=0;$('#cs').value='';draw();e.target.reset();m.innerHTML=`<div class="found yes">اتسجل <b>${n}</b> برقم <span dir="ltr">${ph}</span>، ووصلته رسالة ترحيب على واتساب.</div>`;toast('العميل اتضاف')};
+   CLIENTS.unshift({n,ph,v:0,last:0,avg:21,fav:$('#ab').value,cut:'لسه ما اتسجلتش',note:$('#ax').value.trim(),stamps:0,spent:0,tier:'جديد'});saveClients();
+   selC=0;$('#cs').value='';draw();e.target.reset();m.innerHTML=`<div class="found yes">اتسجل <b>${n}</b> برقم <span dir="ltr">${ph}</span></div>`;toast('العميل اتضاف')};
+  draw()};
+/* ---------- services & prices ---------- */
+R.services=()=>hdr('الخدمات والأسعار','كل خدمات المحل في مكان واحد. أي سعر يتعدل هنا يظهر في الكاشير على طول')+`
+ <div class="card" style="margin-bottom:16px"><div class="sec-h"><h2>إضافة خدمة جديدة</h2><span class="small muted">الأسعار بتحطها إنت. اكتب السعر في الخانة واضغط Enter</span></div>
+  <form id="adds" class="addf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px">
+   <input id="sn" placeholder="اسم الخدمة"><select id="sc">${[...new Set(SERVICES.map(s=>s.c))].map(c=>`<option>${c}</option>`).join('')}</select>
+   <input id="sp" type="number" min="0" placeholder="السعر (ج.م)" dir="ltr" style="text-align:right"><input id="sd" type="number" min="0" placeholder="المدة (دقيقة)" dir="ltr" style="text-align:right">
+   <button class="btn pri">إضافة الخدمة</button></form><div id="smsg"></div></div>
+ <div class="card"><div class="sec-h"><h2>القائمة الكاملة · <span class="num">${SERVICES.length}</span> خدمة</h2><span class="small muted">${SERVICES.filter(x=>!x.p).length?SERVICES.filter(x=>!x.p).length+' خدمة لسه من غير سعر':'كل الخدمات ليها سعر'}</span></div>
+  <div class="tabs" id="scats" style="margin-top:10px"></div><div class="scroll"><table><thead><tr><th>الخدمة</th><th>القسم</th><th>السعر الأساسي</th><th>سينيور</th><th>ماستر</th><th>المدة</th></tr></thead><tbody id="stb"></tbody></table></div>
+  <p class="small muted" style="margin:10px 0 0">سعر السينيور والماستر بيتحسب لوحده من النسب اللي في نظام العمولات (صفحة الحلاقين). الباكدجات وباكدج العريس والـ VIP سعرهم ثابت مع أي حلاق.</p></div>`;
+let scat='الكل';
+A.services=()=>{const draw=()=>{const cats=['الكل',...new Set(SERVICES.map(s=>s.c))];
+  $('#scats').innerHTML=cats.map(c=>`<button class="tab ${c===scat?'on':''}" data-c="${c}">${c} <span class="num">${c==='الكل'?SERVICES.length:SERVICES.filter(s=>s.c===c).length}</span></button>`).join('');
+  const r5=v=>Math.round(v/5)*5;
+  $('#stb').innerHTML=SERVICES.map((s,i)=>({s,i})).filter(({s})=>scat==='الكل'||s.c===scat).map(({s,i})=>{const flat=s.prod||FLAT_CATS.includes(s.c);
+   return `<tr><td><b>${s.n}</b></td><td><span class="pill n">${s.c}</span></td><td><input class="num" type="number" min="0" data-i="${i}" value="${s.p||''}" placeholder="السعر" style="width:96px" dir="ltr"></td><td class="num">${flat||!s.p||!RULES.sen?'-':egp(r5(s.p*TIER['سينيور']))}</td><td class="num">${flat||!s.p||!RULES.mas?'-':egp(r5(s.p*TIER['ماستر']))}</td><td>${s.prod?'-':`<input class="num" type="number" min="0" data-dd="${i}" value="${s.d||''}" placeholder="دقيقة" style="width:78px" dir="ltr">`}</td></tr>`}).join('')};
+  $('#scats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){scat=b.dataset.c;draw()}};
+  $('#stb').onchange=e=>{const dd=e.target.closest('[data-dd]');if(dd){SERVICES[+dd.dataset.dd].d=Math.max(0,Math.round(+dd.value||0));saveServices();toast('المدة اتحفظت');return}const t=e.target.closest('[data-i]');if(!t)return;const v=Math.max(0,Math.round(+t.value||0));const s=SERVICES[+t.dataset.i];s.p=v;saveServices();draw();toast(`سعر ${s.n} بقى ${egp(v)}`)};
+  $('#adds').onsubmit=e=>{e.preventDefault();const n=$('#sn').value.trim(),p=+$('#sp').value,d=+$('#sd').value||0,m=$('#smsg');
+   if(!n){m.innerHTML='<div class="found no">اكتب اسم الخدمة.</div>';return}
+   if(SERVICES.some(s=>s.n===n)){m.innerHTML='<div class="found no">الخدمة دي موجودة. عدّل سعرها من الجدول.</div>';return}
+   if(!(p>0)){m.innerHTML='<div class="found no">اكتب السعر.</div>';return}
+   SERVICES.push({c:$('#sc').value,n,p:Math.round(p),d});saveServices();scat=$('#sc').value;e.target.reset();draw();m.innerHTML=`<div class="found yes">اتضافت <b>${n}</b> وظهرت في الكاشير.</div>`};
+    draw()};
+/* ---------- users & permissions ---------- */
+const USERS=ld('mrs_users',[{n:'محمود رجب',u:'mahmoud',r:'صاحب الفرع',br:'كل الفروع',locked:true},{n:'مدير السيستم',u:'admin',r:'أدمن',br:'كل الفروع'}]);const saveUsers=()=>sv('mrs_users',USERS);
+const PERMS=[['لوحة المالك والأرباح',1,1,0,0],['الحسابات والمصروفات',1,1,0,0],['التقارير',1,1,0,0],['تعديل الأسعار والخدمات',1,1,0,0],['إضافة وحذف مستخدمين',1,1,0,0],['عمولات كل الحلاقين',1,1,0,0],['الكاشير والتحصيل',1,1,1,0],['الخصومات اليدوية',1,1,'بموافقة',0],['الحجوزات والطابور',1,1,1,'جدوله بس'],['العملاء وإضافة عميل',1,1,1,0],['المخزون واستلام البضاعة',1,1,1,0],['العضويات والباقات',1,1,1,0],['أرقامه وعمولته',1,1,0,1]];
+R.users=()=>hdr('المستخدمين والصلاحيات','كل واحد بيدخل بيوزر وباسورد، وبيشوف اللي يخصه بس')+`
+ <div class="card" style="margin-bottom:16px;border-color:var(--warn)"><div class="sec-h"><h2>النسخة الاحتياطية</h2><span class="small muted">البيانات محفوظة على الجهاز ده بس. نزّل نسخة كل يوم آخر الوردية</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="bkx">نزّل نسخة احتياطية</button><label class="btn" style="cursor:pointer">رجّع من نسخة<input type="file" id="bki" accept=".json,application/json" hidden></label></div>
+  <p class="small muted" style="margin:8px 0 0">لو حد مسح بيانات المتصفح أو غيرتوا الجهاز، رجّع آخر نسخة وكل حاجة هترجع زي ما كانت.</p></div>
+ <div class="grid pair" style="margin-bottom:16px">
+  <div class="card"><h2>إضافة مستخدم</h2>
+   <form id="addu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px">
+    <input id="un" placeholder="الاسم"><input id="uu" placeholder="اسم الدخول" dir="ltr" style="text-align:right">
+    <select id="ur"><option>موظف استقبال</option><option>حلاق</option><option>أدمن</option></select><button class="btn pri">إضافة</button></form><div id="umsg"></div>
+   <p class="small muted" style="margin:10px 0 0">كل عملية (فاتورة، خصم، تعديل سعر) بتتسجل باسم اللي عملها.</p></div>
+  <div class="card"><h2>المستخدمين</h2><div class="scroll"><table style="margin-top:8px"><thead><tr><th>الاسم</th><th>اسم الدخول</th><th>النوع</th><th>الفرع</th><th></th></tr></thead><tbody id="utb"></tbody></table></div></div>
+ </div>
+ <div class="card"><h2>مين يشوف إيه</h2><div class="scroll"><table style="margin-top:8px"><thead><tr><th>الصلاحية</th><th>صاحب الفرع</th><th>الأدمن</th><th>موظف استقبال</th><th>حلاق</th></tr></thead><tbody>
+  ${PERMS.map(([t,...v])=>`<tr><td>${t}</td>${v.map(x=>`<td>${x===1?'<span class="pill good">✓</span>':x===0?'<span class="muted">-</span>':`<span class="pill warn">${x}</span>`}</td>`).join('')}</tr>`).join('')}
+ </tbody></table></div><p class="small muted" style="margin:10px 0 0">صاحب الفرع والأدمن ليهم كل الصلاحيات. الفرق الوحيد إن يوزر صاحب الفرع محدش يقدر يمسحه أو يغير صلاحياته.</p></div>`;
+A.users=()=>{
+  $('#bkx').onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('mrs_'))o[k]=localStorage.getItem(k)}
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='نسخة-احتياطية-صالون-محمود-رجب-'+TODAY_S+'.json';a.click();toast('النسخة الاحتياطية اتنزلت')};
+  $('#bki').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);const ks=Object.keys(o).filter(k=>k.startsWith('mrs_'));if(!ks.length)throw 0;ks.forEach(k=>localStorage.setItem(k,o[k]));toast('البيانات رجعت، الصفحة هتتحدث');setTimeout(()=>location.reload(),900)}catch(x){toast('الملف ده مش نسخة احتياطية من السيستم')}})};const draw=()=>{$('#utb').innerHTML=USERS.map((x,i)=>`<tr><td><b>${x.n}</b></td><td dir="ltr" class="num" style="text-align:right">${x.u}</td><td><span class="pill ${x.r==='صاحب الفرع'||x.r==='أدمن'?'good':'n'}">${x.r}</span></td><td>${x.br}</td><td>${x.locked?'<span class="small muted">محمي</span>':`<button class="btn sm" data-d="${i}">إيقاف</button>`}</td></tr>`).join('')};
+  $('#utb').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const x=USERS.splice(+b.dataset.d,1)[0];saveUsers();draw();toast(`اتوقف يوزر ${x.n}`)};
+  $('#addu').onsubmit=e=>{e.preventDefault();const n=$('#un').value.trim(),u=$('#uu').value.trim().toLowerCase(),m=$('#umsg');
+   if(!n||!u){m.innerHTML='<div class="found no">اكتب الاسم واسم الدخول.</div>';return}
+   if(USERS.some(x=>x.u===u)){m.innerHTML='<div class="found no">اسم الدخول ده مستخدم قبل كده.</div>';return}
+   USERS.push({n,u,r:$('#ur').value,br:'الفرع الرئيسي'});saveUsers();e.target.reset();draw();m.innerHTML=`<div class="found yes">اتضاف <b>${n}</b>.</div>`};
   draw()};
 /* ---------- stock ---------- */
 R.stock=()=>{const low=STOCK.filter(s=>s.q<s.min);return hdr('المخزون','منتجات البيع ومستلزمات التشغيل · تنبيه لما أي صنف يقرب يخلص')+`
- ${low.length?`<div class="card" style="margin-bottom:16px;border-color:var(--warn)"><b>${low.length} أصناف تحت الحد الأدنى:</b> ${low.map(s=>s.n).join('، ')}. اتبعت تنبيه للمدير على واتساب.</div>`:''}
+ ${low.length?`<div class="card" style="margin-bottom:16px;border-color:var(--warn)"><b>${low.length} أصناف تحت الحد الأدنى:</b> ${low.map(s=>s.n).join('، ')}.</div>`:''}
  <div class="card" style="margin-bottom:16px"><div class="sec-h"><h2>إضافة صنف أو خامة جديدة</h2><span class="small muted">أي خامة جديدة تدخل المحل تتسجل هنا</span></div>
   <form id="adds" class="addf" novalidate>
    <div><label for="sn">اسم الصنف</label><input type="text" id="sn" placeholder="مثلا: كريم بعد الحلاقة" autocomplete="off"></div>
    <div><label for="sk">النوع</label><select class="in" id="sk"><option>تشغيل</option><option>بيع</option></select></div>
-   <div><label for="sq">الكمية</label><input type="number" id="sq" min="0" value="10" inputmode="numeric"></div>
+   <div><label for="sq">الكمية</label><input type="number" id="sq" min="0" placeholder="0" inputmode="numeric"></div>
    <div><label for="su">الوحدة</label><input type="text" id="su" placeholder="علبة، زجاجة، لتر..." autocomplete="off"></div>
-   <div><label for="sm">حد التنبيه</label><input type="number" id="sm" min="0" value="5" inputmode="numeric"></div>
+   <div><label for="sm">حد التنبيه</label><input type="number" id="sm" min="0" placeholder="0" inputmode="numeric"></div>
    <div><label for="sc">سعر الشراء للوحدة</label><input type="number" id="sc" min="0" placeholder="ج.م" inputmode="numeric"></div>
+   <div id="sellw" style="display:none"><label for="sp2">سعر البيع للعميل</label><input type="number" id="sp2" min="0" placeholder="ج.م" inputmode="numeric"></div>
    <button class="btn pri" type="submit">إضافة للمخزون</button>
   </form><div id="smsg"></div></div>
  <div class="card"><div class="scroll"><table><thead><tr><th>الصنف</th><th>النوع</th><th>الكمية</th><th>الحد الأدنى</th><th>الحالة</th><th>توريد</th><th></th></tr></thead><tbody>
- ${STOCK.map((s,i)=>`<tr id="sr${i}"><td><b>${s.n}</b>${s.cost?`<div class="small muted num">${egp(s.cost)} للوحدة</div>`:''}</td><td><span class="pill n">${s.k}</span></td><td class="num">${s.q} ${s.u}</td><td class="num">${s.min}</td><td>${s.q<s.min?(s.q<=s.min/2?'<span class="pill bad">ناقص جدا</span>':'<span class="pill warn">قرب يخلص</span>'):'<span class="pill good">كويس</span>'}</td><td><div style="display:flex;gap:4px;align-items:center"><input type="number" min="1" value="10" id="rq${i}" aria-label="كمية التوريد" style="width:70px;padding:4px 6px"><button class="btn sm" data-r="${i}">+ استلام</button></div></td><td>${s.q<s.min?(ordered.has(i)?'<span class="small muted">اتطلب من المورد</span>':`<button class="btn sm" data-o="${i}">اطلب توريد</button>`):''}</td></tr>`).join('')}
+ ${STOCK.length?'':'<tr><td colspan="7" class="muted" style="text-align:center;padding:18px">المخزون فاضي. ضيف أول صنف من الفورم اللي فوق. منتجات البيع بتظهر في الكاشير لوحدها.</td></tr>'}${STOCK.map((s,i)=>`<tr id="sr${i}"><td><b>${s.n}</b>${s.cost?`<div class="small muted num">${egp(s.cost)} للوحدة</div>`:''}</td><td><span class="pill n">${s.k}</span></td><td class="num">${s.q} ${s.u}</td><td class="num">${s.min}</td><td>${!s.q?'<span class="pill n">مفيش رصيد</span>':s.q<s.min?(s.q<=s.min/2?'<span class="pill bad">ناقص جدا</span>':'<span class="pill warn">قرب يخلص</span>'):'<span class="pill good">كويس</span>'}</td><td><div style="display:flex;gap:4px;align-items:center"><input type="number" min="1" placeholder="كمية" id="rq${i}" aria-label="كمية التوريد" style="width:70px;padding:4px 6px"><button class="btn sm" data-r="${i}">+ استلام</button></div></td><td>${s.q<s.min?(ordered.has(i)?'<span class="small muted">اتطلب من المورد</span>':`<button class="btn sm" data-o="${i}">اطلب توريد</button>`):''}</td></tr>`).join('')}
  </tbody></table></div></div>
  <div class="card" style="margin-top:16px"><h2>الجرد</h2><p class="small" style="margin:8px 0 0">كل حركة مسجلة: بيع، استهلاك في خدمة، شراء، تحويل بين الفروع. في الجرد بتدخل الكمية الفعلية والسيستم بيطلعلك الفرق بالجنيه ومين كان مسؤول عن الوردية.</p></div>`};
-A.stock=()=>{document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ordered.add(+b.dataset.o);go();toast('طلب التوريد اتبعت للمورد')});
- document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,q=Math.max(1,+$('#rq'+i).value||0);STOCK[i].q+=q;ordered.delete(i);go();const r=$('#sr'+i);if(r)r.classList.add('flash');toast(`استلمت ${q} ${STOCK[i].u} ${STOCK[i].n}`)});
+A.stock=()=>{const tg=()=>{$('#sellw').style.display=$('#sk').value==='بيع'?'':'none'};$('#sk').onchange=tg;tg();document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ordered.add(+b.dataset.o);go();toast('اتعلّم إنه اتطلب من المورد')});
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,q=Math.round(+$('#rq'+i).value||0);if(!(q>0)){toast('اكتب الكمية اللي وصلت');$('#rq'+i).focus();return}STOCK[i].q+=q;ordered.delete(i);saveStock();go();const r=$('#sr'+i);if(r)r.classList.add('flash');toast(`استلمت ${q} ${STOCK[i].u} ${STOCK[i].n}`)});
  $('#adds').onsubmit=e=>{e.preventDefault();const n=$('#sn').value.trim(),m=$('#smsg');
   if(!n){m.innerHTML='<div class="found no">اكتب اسم الصنف.</div>';$('#sn').focus();return}
   if(STOCK.some(s=>s.n===n)){m.innerHTML='<div class="found no">الصنف ده موجود. استخدم زرار "+ استلام" جنبه في الجدول.</div>';return}
-  STOCK.push({n,k:$('#sk').value,q:Math.max(0,+$('#sq').value||0),min:Math.max(0,+$('#sm').value||0),u:$('#su').value.trim()||'وحدة',cost:+$('#sc').value||0});
+  const kind=$('#sk').value,sell=Math.round(+$('#sp2').value||0);
+  if(kind==='بيع'&&!(sell>0)){m.innerHTML='<div class="found no">اكتب سعر البيع للعميل.</div>';$('#sp2').focus();return}
+  const sid=kind==='بيع'?'p'+Date.now():undefined;
+  STOCK.push({n,k:kind,q:Math.max(0,+$('#sq').value||0),min:Math.max(0,+$('#sm').value||0),u:$('#su').value.trim()||'وحدة',cost:+$('#sc').value||0,id:sid});saveStock();
+  if(sid&&!SERVICES.some(x=>x.n===n)){SERVICES.push({c:'منتجات',n,p:sell,prod:sid});saveServices()}
   go();const i=STOCK.length-1;const r=$('#sr'+i);if(r){r.classList.add('flash');r.scrollIntoView({block:'center'})}toast(`اتضاف: ${n}`)}};
-R.finance=()=>{const ms=BARBERS.reduce((s,b)=>s+b.ms,0);const comm=BARBERS.reduce((s,b)=>s+commission(b).total,0);const ex=EXP.reduce((s,e)=>s+e[1],0);const rev=ms+PRODUCT_SALES;const net=rev-comm-ex;
- const svc=[['قص + دقن',38],['قص شعر',24],['بروتين وكيراتين',14],['تنظيف بشرة',9],['دقن',8],['باقات',7]];
+R.finance=()=>{const ms=BARBERS.reduce((s,b)=>s+b.ms,0);const comm=BARBERS.reduce((s,b)=>s+commission(b).total,0);const EM=EXPM();const ex=EM.reduce((s,e)=>s+e[1],0);const rev=ms+PRODUCT_SALES;const net=rev-comm-ex;
+ const ML=LEDGER.filter(l=>l.date.slice(0,7)===MONTH_S);const bc=Object.entries(ML.reduce((o,l)=>(o[l.cat]=(o[l.cat]||0)+l.net,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,6);const mx=bc.length?bc[0][1]:1;
+ const mine=EXP.map((e,i)=>({e,i})).filter(({e})=>(e[2]||'').slice(0,7)===MONTH_S);
  return hdr('الحسابات','الأرباح والخسائر للشهر الحالي لحد النهارده')+`
- <div class="grid kpis"><div class="card kpi"><div class="l">الإيرادات</div><div class="v num">${egp(rev)}</div></div><div class="card kpi"><div class="l">عمولات الحلاقين</div><div class="v num">${egp(comm)}</div></div><div class="card kpi"><div class="l">المصروفات</div><div class="v num">${egp(ex)}</div></div><div class="card kpi"><div class="l">صافي الربح</div><div class="v num up">${egp(net)}</div><div class="d muted">هامش ${Math.round(net/rev*100)}%</div></div></div>
+ <div class="grid kpis"><div class="card kpi"><div class="l">الإيرادات</div><div class="v num">${egp(rev)}</div></div><div class="card kpi"><div class="l">عمولات الحلاقين</div><div class="v num">${egp(comm)}</div></div><div class="card kpi"><div class="l">المصروفات</div><div class="v num">${egp(ex)}</div></div><div class="card kpi"><div class="l">صافي الربح</div><div class="v num ${net>=0?'up':'dn'}">${egp(net)}</div><div class="d muted">${!rev?'لسه مفيش إيرادات':net>=0?'هامش '+Math.round(net/rev*100)+'%':'المصروفات لسه أكبر من الإيراد'}</div></div></div>
+ <div class="card" style="margin-top:16px"><div class="sec-h"><h2>سجّل مصروف</h2><span class="small muted">الإيجار، الكهرباء، الخامات، أي فلوس خرجت من المحل</span></div>
+  <form id="adde" class="addf" novalidate>
+   <div><label for="en">البند</label><input type="text" id="en" list="elist" placeholder="مثلا: إيجار" autocomplete="off"><datalist id="elist">${['إيجار','كهرباء ومياه وإنترنت','خامات تشغيل','تسويق وإعلانات','صيانة','نظافة','بوفيه وضيافة','مصاريف أخرى'].map(x=>`<option value="${x}">`).join('')}</datalist></div>
+   <div><label for="ea">المبلغ (ج.م)</label><input type="number" id="ea" min="0" placeholder="0" inputmode="numeric"></div>
+   <div><label for="ed">التاريخ</label><input type="date" id="ed" value="${TODAY_S}"></div>
+   <button class="btn pri" type="submit">حفظ المصروف</button>
+  </form><div id="emsg"></div>
+  ${mine.length?`<div class="scroll"><table style="margin-top:12px"><thead><tr><th>التاريخ</th><th>البند</th><th>المبلغ</th><th></th></tr></thead><tbody>${mine.map(({e,i})=>`<tr><td class="num">${e[2]}</td><td>${e[0]}</td><td class="num">${egp(e[1])}</td><td><button class="btn sm" data-x="${i}">مسح</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>
  <div class="grid two" style="margin-top:16px">
   <div class="card"><h2>قائمة الدخل</h2><table><tbody>
    <tr><td>إيراد الخدمات</td><td class="num">${egp(ms)}</td></tr><tr><td>مبيعات المنتجات</td><td class="num">${egp(PRODUCT_SALES)}</td></tr>
    <tr><td><b>إجمالي الإيرادات</b></td><td class="num"><b>${egp(rev)}</b></td></tr>
    <tr><td>عمولات الحلاقين</td><td class="num dn">-${egp(comm)}</td></tr>
-   ${EXP.map(e=>`<tr><td>${e[0]}</td><td class="num dn">-${egp(e[1])}</td></tr>`).join('')}
-   <tr><td><b>صافي الربح</b></td><td class="num up"><b>${egp(net)}</b></td></tr></tbody></table></div>
-  <div class="card"><h2>الخدمات الأكثر ربحية</h2>${svc.map(([n,p])=>`<div style="margin-bottom:10px"><div class="tot small"><span>${n}</span><span class="num">${p}% من الإيراد</span></div><div class="bar"><i style="width:${p/38*100}%"></i></div></div>`).join('')}
-   <p class="small muted" style="margin:12px 0 0">المصروفات بتتسجل بالفرع والبند، فلما الفرع التاني يفتح هتشوف كل فرع لوحده والسلسلة كلها مع بعض.</p></div>
+   ${EM.map(e=>`<tr><td>${e[0]}</td><td class="num dn">-${egp(e[1])}</td></tr>`).join('')}
+   <tr><td><b>صافي الربح</b></td><td class="num ${net>=0?'up':'dn'}"><b>${egp(net)}</b></td></tr></tbody></table></div>
+  <div class="card"><h2>الإيراد حسب القسم</h2>${bc.length?bc.map(([n,v])=>`<div style="margin-bottom:10px"><div class="tot small"><span>${n}</span><span class="num">${egp(v)} · ${Math.round(v/(rev||1)*100)}%</span></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join(''):'<div class="empty">هيظهر هنا أول ما تتعمل فواتير</div>'}
+   <p class="small muted" style="margin:12px 0 0">المرتبات الثابتة بتتحسب لوحدها من بيانات الموظفين. باقي المصروفات بتسجلها إنت فوق.</p></div>
  </div>`};
+A.finance=()=>{$('#adde').onsubmit=e=>{e.preventDefault();const n=$('#en').value.trim(),a=Math.round(+$('#ea').value||0),d=$('#ed').value||TODAY_S,m=$('#emsg');
+  if(!n){m.innerHTML='<div class="found no">اكتب اسم البند.</div>';$('#en').focus();return}
+  if(!(a>0)){m.innerHTML='<div class="found no">اكتب المبلغ.</div>';$('#ea').focus();return}
+  EXP.push([n,a,d]);saveExp();go();toast(`اتسجل: ${n} ${egp(a)}`)};
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=EXP.splice(+b.dataset.x,1)[0];saveExp();go();toast(`اتمسح: ${x[0]}`)})};
 /* ---------- memberships ---------- */
 const PLANS=[
- {n:'كلاسيك',p:600,m:84,used:71,items:['قصتين في الشهر','خصم 10% على المنتجات','الزيارة اللي ما تستخدمهاش بتترحل للشهر الجاي']},
- {n:'VIP',p:1400,m:37,used:63,items:['4 خدمات في الشهر (قص، دقن، حمام زيت، تنظيف بشرة)','تجربة محمود رجب مرة في الشهر','أولوية في الحجز وأوقات مخصوصة','خصم 15% على المنتجات']},
- {n:'بلاك',p:2500,m:12,used:48,dark:1,items:['خدمات غير محدودة مع أي حلاق ماستر','زيارة مجانية لصاحبك كل شهر','أي فرع في السلسلة','خصم 20% على المنتجات']},
+ {n:'كلاسيك',p:0,m:0,used:0,items:[]},
+ {n:'VIP',p:0,m:0,used:0,items:[]},
+ {n:'بلاك',p:0,m:0,used:0,dark:1,items:[]},
 ];
-R.members=()=>{const mrr=PLANS.reduce((s,p)=>s+p.p*p.m,0),cnt=PLANS.reduce((s,p)=>s+p.m,0);return hdr('العضويات والباقات','دخل ثابت كل شهر قبل ما الشهر يبدأ، زي Hammer & Nails في أمريكا')+`
- <div class="grid kpis"><div class="card kpi"><div class="l">أعضاء</div><div class="v num">${cnt}</div></div><div class="card kpi"><div class="l">دخل العضويات الشهري</div><div class="v num">${egp(mrr)}</div><div class="d muted">بيتحصل أول الشهر</div></div><div class="card kpi"><div class="l">نسبة الاستخدام</div><div class="v num">64%</div><div class="d muted">اللي بيستخدموا أقل بيتبعتلهم تذكير</div></div><div class="card kpi"><div class="l">لغوا الشهر ده</div><div class="v num">4</div><div class="d muted">3% من الأعضاء</div></div></div>
- <div class="grid plans" style="margin-top:16px">${PLANS.map(p=>`<div class="card plan ${p.dark?'dark':''}"><div class="sec-h" style="margin:0"><h2>${p.n}</h2><span class="pill ${p.dark?'n':'good'}">${p.m} عضو</span></div><div class="pr num">${egp(p.p)} <span class="small muted">/ شهر</span></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><div class="small muted">بيستخدموا ${p.used}% من الزيارات المتاحة</div></div>`).join('')}</div>
+ld('mrs_plans',[]).forEach((v,i)=>{if(PLANS[i])PLANS[i].p=+v||0});ld('mrs_plans_items',[]).forEach((v,i)=>{if(PLANS[i]&&Array.isArray(v))PLANS[i].items=v});
+R.members=()=>{const mrr=PLANS.reduce((s,p)=>s+p.p*p.m,0),cnt=PLANS.reduce((s,p)=>s+p.m,0);return hdr('العضويات والباقات','دخل ثابت كل شهر قبل ما الشهر يبدأ، وإنت اللي بتحدد سعر كل باقة')+`
+ <div class="grid kpis"><div class="card kpi"><div class="l">أعضاء</div><div class="v num">${cnt}</div></div><div class="card kpi"><div class="l">دخل العضويات الشهري</div><div class="v num">${egp(mrr)}</div><div class="d muted">بيتحصل أول الشهر</div></div><div class="card kpi"><div class="l">نسبة الاستخدام</div><div class="v num">-</div><div class="d muted">اللي بيستخدموا أقل بيتبعتلهم تذكير</div></div><div class="card kpi"><div class="l">لغوا الشهر ده</div><div class="v num">0</div></div></div>
+ <div class="grid plans" style="margin-top:16px">${PLANS.map(p=>`<div class="card plan ${p.dark?'dark':''}"><div class="sec-h" style="margin:0"><h2>${p.n}</h2><span class="pill ${p.dark?'n':'good'}">${p.m} عضو</span></div><div class="pr num">${role==='owner'||role==='admin'?`<input type="number" min="0" data-pl="${PLANS.indexOf(p)}" value="${p.p||''}" placeholder="حط السعر" style="width:130px;font-size:1rem" dir="ltr">`:(p.p?egp(p.p):'السعر لسه ما اتحددش')} <span class="small muted">/ شهر</span></div>${role==='owner'||role==='admin'?`<textarea data-pi="${PLANS.indexOf(p)}" placeholder="اكتب مميزات الباقة، كل ميزة في سطر" style="width:100%;min-height:90px;margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:var(--bg);color:inherit">${p.items.join('\n')}</textarea>`:`<ul>${p.items.map(i=>`<li>${i}</li>`).join('')||'<li>المميزات لسه ما اتحددتش</li>'}</ul>`}<div class="small muted">${p.m?`بيستخدموا ${p.used}% من الزيارات المتاحة`:'لسه مفيش أعضاء'}</div></div>`).join('')}</div>
  <div class="grid three" style="margin-top:16px">
-  <div class="card"><h2>تجربة محمود رجب</h2><p class="small" style="margin:8px 0 0">الخدمة المميزة باسم الصالون: قص + غسيل بمساج للراس + فوطة سخنة + تصفيف، 60 دقيقة بـ 650 ج.م. زي MVP بتاعة Sport Clips: دي اللي الناس بتحكي عنها وبترفع متوسط الفاتورة. موجودة في الكاشير تحت "باقات".</p></div>
-  <div class="card"><h2>كروت الهدايا</h2><p class="small" style="margin:8px 0 0">كارت بقيمة أو بخدمة (مثلا باقة العريس) يتباع في المحل أو يتبعت على واتساب بكود، ويتصرف في أي فرع.</p></div>
+  <div class="card"><h2>تجربة محمود رجب</h2><p class="small" style="margin:8px 0 0">الخدمة المميزة باسم الصالون: دي اللي الناس بتحكي عنها وبترفع متوسط الفاتورة. موجودة في الكاشير تحت "باكدجات".</p></div>
+  <div class="card"><h2>كروت الهدايا</h2><p class="small" style="margin:8px 0 0">كارت بقيمة أو بخدمة (مثلا باكدج العريس) يتباع في المحل أو يتبعت على واتساب بكود، ويتصرف في أي فرع.</p></div>
   <div class="card"><h2>عقود الشركات</h2><p class="small" style="margin:8px 0 0">شركة تشتري عضويات لموظفيها بفاتورة واحدة كل شهر، والسيستم بيطلع لها تقرير باستخدام كل موظف.</p></div>
  </div>`};
+A.members=()=>{document.querySelectorAll('[data-pi]').forEach(el=>el.onchange=()=>{PLANS[+el.dataset.pi].items=el.value.split('\n').map(x=>x.trim()).filter(Boolean);sv('mrs_plans_items',PLANS.map(x=>x.items));toast('مميزات الباقة اتحفظت')});document.querySelectorAll('[data-pl]').forEach(el=>el.onchange=()=>{PLANS[+el.dataset.pl].p=Math.max(0,Math.round(+el.value||0));sv('mrs_plans',PLANS.map(x=>x.p));toast('سعر الباقة اتحفظ')})};
 /* ---------- reports center ---------- */
 const BRANCHES=['الفرع الرئيسي'];
 const PAYS=['كاش','فيزا','فودافون كاش','إنستاباي'];
-const RNAMES=['أحمد','محمد','محمود','مصطفى','عمر','يوسف','كريم','خالد','هشام','وليد','رامي','أيمن','حازم','ماجد','تامر','حسام','فادي','إيهاب','شريف','باسم','نادر','سامح','إسلام','عبدالله','طارق','ياسر','عمرو','أشرف','مروان','زياد'];
-const RLAST=['سامي','علي','حسن','فتحي','مجدي','عادل','منصور','رمضان','عزت','الشاذلي','سعيد','نبيل','جمال','فؤاد','صبري'];
-let LEDGER=null;
-function buildLedger(){
-  let seed=20261101;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
-  const pick=a=>a[Math.floor(rnd()*a.length)];
-  const svcW=[['قص + دقن',30],['قص شعر',24],['دقن',12],['دقن زيرو',4],['تحديد دقن',4],['حمام زيت',5],['حمام كريم',3],['تنظيف بشرة',5],['ماسك',2],['صبغة دقن',2],['صبغة شعر',2],['بروتين',2],['كيراتين',1],['قص أطفال',3],['تجربة محمود رجب',3],['باقة العريس',0.3]];
-  const tot=svcW.reduce((s,x)=>s+x[1],0);
-  const svcPick=()=>{let r=rnd()*tot;for(const [n,w] of svcW){r-=w;if(r<=0)return n}return 'قص شعر'};
-  const payPick=()=>{const r=rnd();return r<.44?'كاش':r<.72?'فيزا':r<.87?'فودافون كاش':'إنستاباي'};
-  const clients=Array.from({length:420},(_,i)=>RNAMES[i%RNAMES.length]+' '+RLAST[Math.floor(i/RNAMES.length)%RLAST.length]);
-  const L=[];let inv=9800;
-  for(let d=1;d<=30;d++){
-    const date=`2026-11-${String(d).padStart(2,'0')}`;const dow=new Date(date).getDay();const busy=[4,5].includes(dow)?1.3:dow===1?.8:1;
-    BARBERS.forEach((b,bi)=>{
-      if(b.n==='زياد'&&d%3===0)return; if(d%7===bi%7)return; // day off
-      const visits=Math.round(b.target/26*busy*(.75+rnd()*.5));
-      for(let v=0;v<visits;v++){
-        inv++;const cl=pick(clients);const pay=payPick();const disc=rnd()<.06?.1:0;const lines=[svcPick()];
-        if(rnd()<.18)lines.push(pick(['حمام زيت','ماسك','تحديد دقن']));
-        if(rnd()<.14)lines.push(pick(['واكس شعر','زيت دقن','شامبو','جل']));
-        lines.forEach(n=>{const s=SERVICES.find(x=>x.n===n);if(!s)return;const l={s,b:bi};const price=lp(l);const net=Math.round(price*(1-disc));
-          const pct=s.prod?10:b.pct;L.push({inv,date,day:d,br:BRANCHES[0],b:b.n,bi,sv:s.n,cat:s.c,prod:!!s.prod,price,disc:price-net,net,pay,cl,comm:net*pct/100,pct})});
-      }
-    });
-  }
-  return L;
-}
 const RGROUPS=[
  {g:'الحلاقين',items:[
   {id:'bsales',t:'مبيعات الحلاقين',d:'عملاء، فواتير، مبيعات وعمولة كل حلاق',by:'b'},
   {id:'bcard_s',t:'كارت عمولة الحلاق على الخدمات',d:'كل خدمة عملها الحلاق ونسبته منها',by:'sv',filt:l=>!l.prod,needB:1},
-  {id:'bcard_p',t:'كارت عمولة الحلاق على المنتجات',d:'المنتجات اللي باعها و10% عمولة',by:'sv',filt:l=>l.prod,needB:1},
+  {id:'bcard_p',t:'كارت عمولة الحلاق على المنتجات',d:'المنتجات اللي باعها وعمولتها',by:'sv',filt:l=>l.prod,needB:1},
   {id:'bstmt',t:'كشف حساب حلاق',d:'مستحقات، سلف، خصومات، صرف، والرصيد',special:'stmt',needB:1},
   {id:'bdaily',t:'يومية مبيعات الحلاقين',d:'كل يوم بيومه لكل حلاق',by:'date'},
   {id:'bpivot',t:'مبيعات الحلاقين حسب المجموعات',d:'الحلاق × شعر، دقن، علاج، بشرة، باقات، منتجات',special:'pivot'},
@@ -1044,7 +1151,7 @@ const RGROUPS=[
 ];
 const RALL=RGROUPS.flatMap(g=>g.items);
 const GBY={b:'الحلاق',sv:'الخدمة',cat:'المجموعة',date:'اليوم',pay:'طريقة الدفع',br:'الفرع',cl:'العميل'};
-let RS={rep:'bsales',from:'2026-11-01',to:'2026-11-30',b:'',br:'',cat:'',pay:'',by:'b'};
+let RS={rep:'bsales',from:MONTH_A,to:MONTH_B,b:'',br:'',cat:'',pay:'',by:'b'};
 R.reports=()=>hdr('التقارير','كل رقم في المحل بالفترة والحلاق والخدمة اللي تختارها')+`
  <div class="rep">
   <aside class="card replist" id="replist"></aside>
@@ -1053,28 +1160,28 @@ R.reports=()=>hdr('التقارير','كل رقم في المحل بالفترة
    <div id="rout"></div>
   </section>
  </div>`;
-A.reports=()=>{if(!LEDGER)LEDGER=buildLedger();drawRepList();drawFilt();runRep()};
+A.reports=()=>{drawRepList();drawFilt();runRep()};
 function drawRepList(){
   $('#replist').innerHTML=RGROUPS.map(g=>`<div class="rg"><div class="rgh">${g.g}</div>${g.items.map(r=>`<button class="ri ${r.id===RS.rep?'on':''}" data-r="${r.id}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`).join('');
-  $('#replist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;RS.rep=b.dataset.r;const r=RALL.find(x=>x.id===RS.rep);if(r.by)RS.by=r.by;if(r.needB&&!RS.b)RS.b='كريم';drawRepList();drawFilt();runRep();if(innerWidth<1100)$('#filt').scrollIntoView({behavior:'smooth',block:'start'})};
+  $('#replist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;RS.rep=b.dataset.r;const r=RALL.find(x=>x.id===RS.rep);if(r.by)RS.by=r.by;if(r.needB&&!RS.b)RS.b=(BARBERS[0]||{n:''}).n;drawRepList();drawFilt();runRep();if(innerWidth<1100)$('#filt').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 function drawFilt(){
   const r=RALL.find(x=>x.id===RS.rep);const cats=[...new Set(SERVICES.map(s=>s.c))];
   const sel=(id,lab,opts,val,all='الكل')=>`<label class="f"><span>${lab}</span><select class="in" id="${id}">${all!==null?`<option value="">${all}</option>`:''}${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select></label>`;
   $('#filt').innerHTML=`<label class="f repsel"><span>اختار التقرير</span><select class="in" id="rsel">${RGROUPS.map(g=>`<optgroup label="${g.g}">${g.items.map(x=>`<option value="${x.id}" ${x.id===RS.rep?'selected':''}>${x.t}</option>`).join('')}</optgroup>`).join('')}</select></label><div class="fh"><div><div class="eyebrow">${RGROUPS.find(g=>g.items.includes(r)).g}</div><h2>${r.t}</h2></div><div class="fact"><button class="btn sm" id="rcopy">نسخ للإكسل</button></div></div>
    <div class="fg">
-    <label class="f"><span>من تاريخ</span><input type="date" id="ff" value="${RS.from}" min="2026-11-01" max="2026-11-30"></label>
-    <label class="f"><span>إلى تاريخ</span><input type="date" id="ft" value="${RS.to}" min="2026-11-01" max="2026-11-30"></label>
+    <label class="f"><span>من تاريخ</span><input type="date" id="ff" value="${RS.from}"></label>
+    <label class="f"><span>إلى تاريخ</span><input type="date" id="ft" value="${RS.to}"></label>
     ${sel('fb','الحلاق',BARBERS.map(b=>b.n),RS.b,r.needB?null:'كل الحلاقين')}
     ${sel('fbr','الفرع',BRANCHES,RS.br,'كل الفروع')}
     ${r.special==='stmt'?'':sel('fc','المجموعة',cats,RS.cat,'كل المجموعات')}
     ${r.special==='stmt'?'':sel('fp','طريقة الدفع',PAYS,RS.pay,'كل الطرق')}
     ${r.by&&!r.needB?`<label class="f"><span>تجميع على</span><select class="in" id="fby">${Object.entries(GBY).map(([k,v])=>`<option value="${k}" ${k===RS.by?'selected':''}>${v}</option>`).join('')}</select></label>`:''}
    </div>
-   <div class="quick">${[['الشهر كله','2026-11-01','2026-11-30'],['أول أسبوع','2026-11-01','2026-11-07'],['آخر أسبوع','2026-11-24','2026-11-30'],['يوم 27','2026-11-27','2026-11-27']].map(([t,a,b])=>`<button class="chip2 ${RS.from===a&&RS.to===b?'on':''}" data-a="${a}" data-b="${b}">${t}</button>`).join('')}<span class="small muted">بيانات تجريبية لشهر نوفمبر</span></div>`;
+   <div class="quick">${(()=>{const d7=new Date(NOW);d7.setDate(d7.getDate()-6);const y=new Date(NOW);y.setDate(y.getDate()-1);return [['الشهر ده',MONTH_A,MONTH_B],['آخر 7 أيام',ymd(d7),TODAY_S],['امبارح',ymd(y),ymd(y)],['النهارده',TODAY_S,TODAY_S]]})().map(([t,a,b])=>`<button class="chip2 ${RS.from===a&&RS.to===b?'on':''}" data-a="${a}" data-b="${b}">${t}</button>`).join('')}<span class="small muted">من فواتير الكاشير</span></div>`;
   const upd=()=>{RS.from=$('#ff').value||RS.from;RS.to=$('#ft').value||RS.to;if(RS.from>RS.to)[RS.from,RS.to]=[RS.to,RS.from];RS.b=$('#fb').value;RS.br=$('#fbr').value;RS.cat=$('#fc')?.value||'';RS.pay=$('#fp')?.value||'';if($('#fby'))RS.by=$('#fby').value;drawFilt();runRep()};
   $('#filt').querySelectorAll('input,select').forEach(x=>x.onchange=upd);
-  $('#rsel').onchange=e=>{RS.rep=e.target.value;const r2=RALL.find(x=>x.id===RS.rep);if(r2.by)RS.by=r2.by;if(r2.needB&&!RS.b)RS.b='كريم';drawRepList();drawFilt();runRep()};
+  $('#rsel').onchange=e=>{RS.rep=e.target.value;const r2=RALL.find(x=>x.id===RS.rep);if(r2.by)RS.by=r2.by;if(r2.needB&&!RS.b)RS.b=(BARBERS[0]||{n:''}).n;drawRepList();drawFilt();runRep()};
   $('#filt').querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{RS.from=x.dataset.a;RS.to=x.dataset.b;drawFilt();runRep()});
   $('#rcopy').onclick=()=>{const t=$('#rout table');if(!t)return;const tsv=[...t.rows].map(r=>[...r.cells].map(c=>c.innerText.replace(/\s+/g,' ').trim()).join('\t')).join('\n');
     try{navigator.clipboard.writeText(tsv).then(()=>toast('اتنسخ. الصقه في Excel'),()=>toast('النسخ مش متاح هنا'))}catch(e){toast('النسخ مش متاح هنا')}};
@@ -1087,6 +1194,8 @@ function runRep(){
   const r=RALL.find(x=>x.id===RS.rep);const L=rows();const out=$('#rout');
   const sales=L.reduce((s,l)=>s+l.net,0),comm=L.reduce((s,l)=>s+l.comm,0),inv=new Set(L.map(l=>l.inv)).size,cl=new Set(L.map(l=>l.cl)).size;
   const period=`${dfmt(RS.from)} إلى ${dfmt(RS.to)}`;
+  if(!LEDGER.length)return out.innerHTML='<div class="card"><div class="empty">لسه مفيش فواتير. التقارير بتتملا لوحدها من الكاشير.</div></div>';
+  if(r.needB&&!BARBERS.find(x=>x.n===RS.b))return out.innerHTML='<div class="card"><div class="empty">اختار حلاق من الفلتر.</div></div>';
   if(r.special==='stmt')return out.innerHTML=stmt(L,period);
   if(r.special==='pivot')return out.innerHTML=pivot(L,period);
   if(r.special==='target')return out.innerHTML=target(L,period);
@@ -1107,17 +1216,16 @@ function runRep(){
 function stmt(L,period){
   const b=BARBERS.find(x=>x.n===RS.b);const sv=L.filter(l=>!l.prod),pr=L.filter(l=>l.prod);
   const cs=sv.reduce((s,l)=>s+l.comm,0),cp=pr.reduce((s,l)=>s+l.comm,0);const salesS=sv.reduce((s,l)=>s+l.net,0);
-  const visits=new Set(sv.map(l=>l.inv)).size;const full=RS.from==='2026-11-01'&&RS.to==='2026-11-30';const hit=full&&visits>=b.target;const bonus=hit?salesS*.05:0;
+  const visits=new Set(sv.map(l=>l.inv)).size;const full=RS.from===MONTH_A&&RS.to===MONTH_B;const hit=full&&RULES.bonus>0&&b.target>0&&visits>=b.target;const bonus=hit?salesS*RULES.bonus/100:0;
   const E=[];let bal=0;const add=(date,t,cr,db)=>{bal+=cr-db;E.push({date,t,cr,db,bal})};
   add(RS.from,'رصيد أول المدة',0,0);
   const weeks={};sv.concat(pr).forEach(l=>{const w=Math.min(4,Math.floor((l.day-1)/7));(weeks[w]=weeks[w]||{s:0,p:0,last:l.date});weeks[w].s+=l.prod?0:l.comm;weeks[w].p+=l.prod?l.comm:0;if(l.date>weeks[w].last)weeks[w].last=l.date});
   const bi=BARBERS.indexOf(b);
   Object.keys(weeks).sort().forEach(w=>{const x=weeks[w];add(x.last,`عمولة خدمات الأسبوع ${+w+1}`,x.s,0);if(x.p)add(x.last,`عمولة منتجات الأسبوع ${+w+1}`,x.p,0);
-    if(+w===1&&bi%2===0)add(x.last,'سلفة',0,1500);if(+w===2&&bi%3===1)add(x.last,'خصم تأخير (3 أيام)',0,300);
-    if(+w<3)add(x.last,'صرف نقدي أسبوعي',0,Math.round((x.s+x.p)*.6/50)*50)});
-  if(hit)add(RS.to,'بونص تحقيق التارجت 5%',bonus,0);
-  return tiles([['عمولة الخدمات',egp(cs)],['عمولة المنتجات',egp(cp)],['بونص التارجت',hit?egp(bonus):'-',full?(hit?'اتحقق':`${visits} من ${b.target} عميل`):'بيتحسب على الشهر كامل'],['الرصيد المستحق',egp(bal),'بعد السلف والخصومات والصرف']])+`
-   <div class="card rtable"><div class="sec-h"><h3>كشف حساب ${b.n} · ${b.tier} · ${period}</h3><span class="small muted">نسبة ${b.pct}% خدمات · 10% منتجات</span></div><div class="scroll"><table>
+});
+  if(hit)add(RS.to,`بونص تحقيق التارجت ${RULES.bonus}%`,bonus,0);
+  return tiles([['عمولة الخدمات',egp(cs)],['عمولة المنتجات',egp(cp)],['بونص التارجت',hit?egp(bonus):'-',full?(hit?'اتحقق':`${visits} من ${b.target} عميل`):'بيتحسب على الشهر كامل'],['الرصيد المستحق',egp(bal),'العمولة المستحقة عن الفترة']])+`
+   <div class="card rtable"><div class="sec-h"><h3>كشف حساب ${b.n} · ${b.tier} · ${period}</h3><span class="small muted">نسبة ${b.pct}% خدمات · ${RULES.prod||0}% منتجات</span></div><div class="scroll"><table>
    <thead><tr><th>التاريخ</th><th>البيان</th><th>له</th><th>عليه</th><th>الرصيد</th></tr></thead>
    <tbody>${E.map(e=>`<tr><td class="num">${dfmt(e.date)}</td><td>${e.t}</td><td class="num up">${e.cr?egp(e.cr):''}</td><td class="num dn">${e.db?egp(e.db):''}</td><td class="num"><b>${egp(e.bal)}</b></td></tr>`).join('')}</tbody>
    <tfoot><tr><td></td><td>الإجمالي</td><td class="num">${egp(E.reduce((s,e)=>s+e.cr,0))}</td><td class="num">${egp(E.reduce((s,e)=>s+e.db,0))}</td><td class="num">${egp(bal)}</td></tr></tfoot></table></div></div>`;
@@ -1135,13 +1243,13 @@ function target(L,period){
   const bs=BARBERS.filter(b=>!RS.b||b.n===RS.b);
   const rowsT=bs.map(b=>{const sv=L.filter(l=>l.b===b.n&&!l.prod);const v=new Set(sv.map(l=>l.inv)).size;const s=sv.reduce((a,l)=>a+l.net,0);const hit=v>=b.target;return {b,v,s,hit,bonus:hit?s*.05:0,p:v/b.target*100}}).sort((a,b)=>b.p-a.p);
   return tiles([['حققوا التارجت',`${rowsT.filter(r=>r.hit).length} من ${rowsT.length}`],['إجمالي البونص',egp(rowsT.reduce((s,r)=>s+r.bonus,0))],['أعلى تحقيق',`${rowsT[0].b.n} · ${Math.round(rowsT[0].p)}%`]])+`
-  <div class="card rtable"><div class="sec-h"><h3>التارجت · ${period}</h3><span class="small muted">التارجت بعدد العملاء في الشهر، والبونص 5% من مبيعات الخدمات</span></div><div class="scroll"><table>
+  <div class="card rtable"><div class="sec-h"><h3>التارجت · ${period}</h3><span class="small muted">التارجت بعدد العملاء في الشهر، والبونص ${RULES.bonus||0}% من مبيعات الخدمات</span></div><div class="scroll"><table>
   <thead><tr><th>الحلاق</th><th>المستوى</th><th>عملاء</th><th>التارجت</th><th class="wbar">التحقيق</th><th>مبيعات الخدمات</th><th>البونص</th></tr></thead>
   <tbody>${rowsT.map(r=>`<tr><td><b>${r.b.n}</b></td><td><span class="pill n">${r.b.tier}</span></td><td class="num">${r.v}</td><td class="num">${r.b.target}</td><td><div class="cellbar"><span class="num">${Math.round(r.p)}%</span><i class="${r.hit?'hit':''}" style="width:${Math.min(100,r.p)}%"></i></div></td><td class="num">${egp(r.s)}</td><td class="num">${r.hit?egp(r.bonus):'<span class="muted">-</span>'}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 
 /* ---------- customer app ---------- */
-let appTab='home',appSvc='قص + دقن',appBb='كريم',appTime='8:30';
+let appTab='home',appSvc='قص + دقن',appBb='',appTime='8:30';
 R.app=()=>hdr('أبلكيشن العميل','بهوية الصالون: حجز، طابور، وكارت ولاء')+`<div class="phonewrap"><div class="phone"><div class="screen" id="scr"></div></div>
  <div class="card"><h2>ليه العميل هيستخدمه</h2><ul class="why small" style="margin-top:10px">
   <li><b>يحجز في 3 لمسات:</b> الخدمة، الحلاق، المعاد. الأوقات الظاهرة هي الفاضية فعلا في جدول الحلاق.</li>
@@ -1150,15 +1258,15 @@ R.app=()=>hdr('أبلكيشن العميل','بهوية الصالون: حجز،
   <li><b>تذكير قبل المعاد:</b> رسالة واتساب قبلها بساعتين فيها زرار تأكيد أو إلغاء، فالكرسي ما يفضاش على الفاضي.</li>
   <li><b>تقييم بعد الزيارة:</b> اللي يدي 5 نجوم يتبعتله لينك تقييم جوجل، واللي يشتكي يوصل للمدير.</li></ul>
   <p class="small muted" style="margin:14px 0 0">في المرحلة الأولى ده صفحة ويب بتفتح من لينك على واتساب وإنستجرام. في المرحلة التانية يبقى أبلكيشن على iOS وAndroid بنفس الشكل.</p></div></div>`;
-A.app=()=>{const s=$('#scr');const c=CLIENTS[0];
+A.app=()=>{const s=$('#scr');const c=CLIENTS[0]||{n:'العميل',stamps:0,cut:'القصة المفضلة هتتسجل هنا'};
  const head=`<div class="sh">${AR_BONE}<div style="margin-top:12px;font-size:.9rem;opacity:.8">أهلا يا ${c.n.split(' ')[0]}</div></div>`;
  const tabs=`<div class="tabbar">${[['home','الرئيسية'],['book','احجز'],['queue','دوري']].map(([k,t])=>`<button data-t="${k}" class="${appTab===k?'on':''}">${t}</button>`).join('')}</div>`;
  let b='';
- if(appTab==='home')b=`<div class="cardp"><div class="muted">معادك الجاي</div><b style="font-size:1.05rem">الخميس ${appTime} م · ${appSvc}</b><div class="muted">مع ${appBb} · الفرع الرئيسي</div></div>
+ if(appTab==='home')b=`<div class="cardp"><div class="muted">معادك الجاي</div><b style="font-size:1.05rem">الخميس ${appTime} م · ${appSvc}</b><div class="muted">مع ${appBb||'أول حلاق متاح'} · الفرع الرئيسي</div></div>
    <div class="cardp"><div style="display:flex;justify-content:space-between;align-items:center"><b>كارت الولاء</b><span class="muted num">${c.stamps}/10</span></div><div class="stamps" style="margin-top:10px;gap:4px">${Array.from({length:10},(_,i)=>`<i class="${i<c.stamps?'on':''}" style="font-size:.6rem">${i===9?'مجانا':''}</i>`).join('')}</div><div class="muted" style="margin-top:8px">فاضلك ${10-c.stamps} زيارات للقصة المجانية</div></div>
    <div class="cardp"><b>قصتك المحفوظة</b><div class="muted" style="margin-top:4px">${c.cut}</div></div>`;
- if(appTab==='book')b=`<div><b>الخدمة</b><div class="chips" style="margin-top:8px">${['قص شعر','قص + دقن','دقن','حمام زيت','تنظيف بشرة','باقة العريس'].map(x=>`<button class="chip ${x===appSvc?'on':''}" data-s="${x}">${x}</button>`).join('')}</div></div>
-   <div><b>الحلاق</b><div class="bbs" style="margin-top:8px">${BARBERS.slice(0,6).map(x=>`<button class="bb ${x.n===appBb?'on':''}" data-b="${x.n}"><div class="av">${x.n[0]}</div>${x.n}</button>`).join('')}</div></div>
+ if(appTab==='book')b=`<div><b>الخدمة</b><div class="chips" style="margin-top:8px">${['قص شعر','قص + دقن','دقن','حمام زيت','تنظيف بشرة','باكدج العريس'].map(x=>`<button class="chip ${x===appSvc?'on':''}" data-s="${x}">${x}</button>`).join('')}</div></div>
+   <div><b>الحلاق</b><div class="bbs" style="margin-top:8px">${BARBERS.length?'':'<span class="muted">أي حلاق متاح</span>'}${BARBERS.slice(0,6).map(x=>`<button class="bb ${x.n===appBb?'on':''}" data-b="${x.n}"><div class="av">${x.n[0]}</div>${x.n}</button>`).join('')}</div></div>
    <div><b>المعاد · الخميس</b><div class="chips" style="margin-top:8px">${['6:00','6:45','7:30','8:30','9:15','10:00'].map(x=>`<button class="chip ${x===appTime?'on':''}" data-m="${x}">${x}</button>`).join('')}</div></div>
    <button class="pbtn" id="bk">تأكيد الحجز · ${egp(SERVICES.find(x=>x.n===appSvc).p)}</button>`;
  if(appTab==='queue')b=`<div class="cardp" style="text-align:center"><div class="muted">دورك في الطابور</div><div style="font-family:var(--display);font-size:3.2rem;font-weight:700;line-height:1.2">2</div><div>وقت الانتظار المتوقع ~15 دقيقة</div><div class="muted" style="margin-top:6px">هنبعتلك واتساب لما يفضل قدامك عميل واحد</div></div>
@@ -1166,10 +1274,29 @@ A.app=()=>{const s=$('#scr');const c=CLIENTS[0];
  s.innerHTML=head+`<div class="body">${b}</div>`+tabs;
  s.onclick=e=>{const t=e.target.closest('[data-t],[data-s],[data-b],[data-m],#bk');if(!t)return;
   if(t.dataset.t)appTab=t.dataset.t;if(t.dataset.s)appSvc=t.dataset.s;if(t.dataset.b)appBb=t.dataset.b;if(t.dataset.m)appTime=t.dataset.m;
-  if(t.id==='bk'){appTab='home';toast(`اتحجز: ${appSvc} مع ${appBb} الساعة ${appTime}. التأكيد وصل على واتساب`)}
+  if(t.id==='bk'){appTab='home';toast(`اتحجز: ${appSvc} مع ${appBb||'أول حلاق متاح'} الساعة ${appTime}. التأكيد وصل على واتساب`)}
   A.app()}};
 
-go();
+/* ---------- support chat ---------- */
+const MSG_ENDPOINT='https://formsubmit.co/ajax/smartpropertyeg@gmail.com';
+const MSGS=ld('mrs_msgs',[]);
+function chatVis(){const ok=role==='owner'||role==='admin';$('#chatfab').style.display=ok?'':'none';if(!ok)$('#chatbox').hidden=true}
+function drawChat(){const b=$('#chatbox');const who=role==='owner'?'محمود رجب':'الأدمن';
+ b.innerHTML=`<div class="ch"><b>طلبات وتعديلات على السيستم</b><small>اكتب أي حاجة محتاجها أو مشكلة قابلتك، والطلب بيوصل لفريق التطوير.</small></div>
+ <div class="cl" id="cl">${MSGS.length?MSGS.map(m=>`<div class="m">${m.t.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')}<small>${m.who} · ${m.d} · ${m.st==='sent'?'✓ وصل':m.st==='fail'?'ما اتبعتش، دوس على إعادة الإرسال':'بيتبعت...'}</small></div>`).join(''):'<div class="small muted">مفيش طلبات لسه. مثلا: "عايز أضيف خدمة جديدة" أو "التقرير ده محتاج عمود زيادة".</div>'}</div>
+ <form class="cf" id="cform"><textarea id="ctext" placeholder="اكتب طلبك هنا..." aria-label="الطلب"></textarea><button class="btn pri" type="submit">ابعت</button></form>
+ ${MSGS.some(m=>m.st==='fail')?'<div style="padding:0 10px 10px"><button class="btn sm" id="cretry">إعادة الإرسال</button></div>':''}`;
+ const cl=$('#cl');cl.scrollTop=cl.scrollHeight;
+ $('#cform').onsubmit=e=>{e.preventDefault();const t=$('#ctext').value.trim();if(!t)return;const now=new Date();
+  const m={t,who,d:ymd(now)+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),st:'pending'};MSGS.push(m);sv('mrs_msgs',MSGS);drawChat();sendMsg(m)};
+ const r=$('#cretry');if(r)r.onclick=()=>MSGS.filter(m=>m.st==='fail').forEach(sendMsg)}
+async function sendMsg(m){m.st='pending';drawChat();
+ try{const res=await fetch(MSG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'طلب من سيستم صالون محمود رجب',_template:'box',_captcha:'false','من':m.who,'الوقت':m.d,'الطلب':m.t})});
+  const j=await res.json().catch(()=>({}));m.st=res.ok&&String(j.success)!=='false'?'sent':'fail'}catch(e){m.st='fail'}
+ sv('mrs_msgs',MSGS);if(!$('#chatbox').hidden)drawChat();toast(m.st==='sent'?'الطلب اتبعت':'الطلب ما اتبعتش، جرب تاني')}
+$('#chatfab').onclick=()=>{const b=$('#chatbox');b.hidden=!b.hidden;if(!b.hidden){drawChat();$('#ctext').focus()}};
+
+go();chatVis();
 </script>
 
 </body>
